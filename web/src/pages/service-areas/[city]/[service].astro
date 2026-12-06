@@ -1,0 +1,113 @@
+---
+import { bgVars } from '../../../lib/images';
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import Icon from '../../../components/Icon.astro';
+import TickList from '../../../components/TickList.astro';
+import MakeItRight from '../../../components/Promise.astro';
+import Process from '../../../components/Process.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { combos, comboHref, combosForCity, type Combo } from '../../../data/combos';
+import { getArea, areaHref, type Area } from '../../../data/areas';
+import { getService, serviceHref, type Service } from '../../../data/services';
+import { business } from '../../../config/site';
+import { breadcrumbs, faqPage, serviceSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return combos.map((c) => ({ params: { city: c.city, service: c.service }, props: { c } }));
+}
+const { c } = Astro.props as { c: Combo };
+const a = getArea(c.city) as Area;
+const s = getService(c.service) as Service;
+const site = Astro.site!;
+const pageUrl = new URL(comboHref(c.city, c.service), site);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Service Areas', href: '/service-areas/' },
+  { name: `${a.name}, VA`, href: areaHref(a.slug) },
+  { name: s.name, href: comboHref(c.city, c.service) },
+];
+const svcSchema = { ...serviceSchema(s, site, pageUrl, [`${a.name}, VA`]), name: c.h1, description: c.description };
+const siblings = combosForCity(c.city).filter((x) => x.service !== c.service);
+const heroBg = await bgVars(['frame-kitchen.jpg', 'frame-floor.jpg', 'frame-sofa.jpg'][combos.indexOf(c) % 3]);
+---
+<Base title={c.title} description={c.description} schema={[svcSchema, breadcrumbs(crumbs, site), faqPage(c.faqs)]}>
+  <section class="page-hero page-hero--dark" style={heroBg}>
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero__grid">
+        <div>
+          <span class="eyebrow"><Icon name="pin" class="inline-ico" />{s.name} · {a.name}, VA</span>
+          <h1>{c.h1}</h1>
+          <p class="answer">{c.answer}</p>
+          <div class="prose" style="margin-top:20px">{c.intro.map((p) => <p>{p}</p>)}</div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#quote">Get Your Quote <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={business.phone.href} data-track="call_click"><Icon name="phone" />{business.phone.display}</a>
+          </div>
+          <MakeItRight />
+        </div>
+        <QuoteForm service={s.slug} city={a.slug} source={`combo-${a.slug}-${s.slug}`} glass />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="inc-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Checklist</span>
+        <h2 id="inc-title">What our {s.name.toLowerCase()} in {a.name} includes</h2>
+        <p class="lead">Standard checklist. Tell us about special requests when you ask for a quote.</p>
+      </div>
+      <div class="includes">
+        {s.includes.map((g) => (<div><h3>{g.area}</h3><TickList items={g.items} /></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="price-title">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Where we clean</span>
+        <h2 id="price-title">{s.name} across {a.name}</h2>
+        <ul class="chips" style="margin-top:16px">{a.neighborhoods.map((n) => <li>{n}</li>)}</ul>
+        <p style="color:var(--muted);margin-top:18px">Not sure we cover your street? Call <a href={business.phone.href} data-track="call_click">{business.phone.display}</a>.</p>
+      </div>
+      <div class="panel" style="background:#fff">
+        <h3>What affects the price</h3>
+        <ul class="list-check">{s.priceFactors.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+        <a class="btn btn--primary" href="#quote">Get my exact price <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Process />
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">{s.name} in {a.name}: questions</h2>
+      </div>
+      <Faq faqs={c.faqs} />
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-title">More about cleaning in {a.name}</h2></div>
+      <ul class="list-check">
+        <li><Icon name="check" /><a href={areaHref(a.slug)}>All cleaning services in {a.name}, VA</a></li>
+        <li><Icon name="check" /><a href={serviceHref(s.slug)}>{s.name}: full service details</a></li>
+        {siblings.map((x) => {
+          const xs = getService(x.service) as Service;
+          return <li><Icon name="check" /><a href={comboHref(x.city, x.service)}>{xs.name} in {a.name}</a></li>;
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`Book your ${s.name.toLowerCase()} in ${a.name}`} />
+</Base>

@@ -16,6 +16,8 @@ import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { services, serviceHref, type Service } from '../../data/services';
 import { business } from '../../config/site';
+import { combosForService, comboHref } from '../../data/combos';
+import { getArea } from '../../data/areas';
 import { breadcrumbs, faqPage, serviceSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -29,6 +31,7 @@ const crumbs = [
   { name: 'Services', href: '/services/' },
   { name: s.name, href: serviceHref(s.slug) },
 ];
+const local = combosForService(s.slug).map((c) => ({ c, name: getArea(c.city)?.name }));
 const related = services.filter((x) => x.slug !== s.slug).slice(0, 4);
 const recurring = s.slug === 'house-cleaning' || s.slug === 'commercial-cleaning';
 const heroBg = await bgVars(['frame-kitchen.jpg','frame-floor.jpg','frame-sofa.jpg'][services.indexOf(s) % 3]);
@@ -124,6 +127,9 @@ const heroBg = await bgVars(['frame-kitchen.jpg','frame-floor.jpg','frame-sofa.j
         <span class="eyebrow">Where we work</span>
         <h2 id="areas-title">{s.name} near you</h2>
       </div>
+      {local.length > 0 && (
+        <ul class="list-check" style="margin-bottom:24px">{local.map(({ c, name }) => <li><Icon name="check" /><a href={comboHref(c.city, c.service)}>{s.name} in {name}, VA</a></li>)}</ul>
+      )}
       <AreasList />
     </div>
   </section>

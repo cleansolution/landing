@@ -46,6 +46,9 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Are you a local Chesapeake company?', a: 'Yes. Clean Solutions is based in Chesapeake, VA, and Chesapeake is our main service area.' },
       { q: 'Which Chesapeake neighborhoods do you cover?', a: 'We serve homes and businesses across the city, including Great Bridge, Greenbrier, Western Branch, Deep Creek, Hickory and Grassfield. Call us to confirm your address.' },
+      { q: 'What cleaning services do you offer in Chesapeake?', a: 'House cleaning (weekly, bi-weekly, monthly or one-time), deep cleaning, move-in and move-out cleaning, post-construction cleaning, Airbnb turnovers, window cleaning and commercial and office cleaning.' },
+      { q: 'How much does a cleaning service cost in Chesapeake?', a: 'It depends on the size and condition of the home, pets, the type of cleaning and how often you book. Recurring visits cost less per visit. Call (757) 305-8237 or use the quote form for your exact price.' },
+      { q: 'How do I book a cleaning in Chesapeake?', a: 'Call or text (757) 305-8237, or fill in the quote form on this page with your address and the type of cleaning you need. We reply with a price and available dates.' },
     ],
   },
   {
