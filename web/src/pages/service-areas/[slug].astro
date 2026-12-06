@@ -13,6 +13,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { areas, areaHref, type Area } from '../../data/areas';
 import { getService, type Service } from '../../data/services';
 import { business } from '../../config/site';
+import { combosForCity, comboHref } from '../../data/combos';
 import { breadcrumbs, faqPage, orgId } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -25,6 +26,7 @@ const crumbs = [
   { name: 'Service Areas', href: '/service-areas/' },
   { name: `${a.name}, VA`, href: areaHref(a.slug) },
 ];
+const local = combosForCity(a.slug).map((c) => ({ c, s: getService(c.service) as Service }));
 const focus = a.focus.map((slug) => getService(slug)).filter(Boolean) as Service[];
 const placeSchema = {
   '@type': 'WebPage',
@@ -63,6 +65,12 @@ const heroBg = await bgVars(['frame-floor.jpg','frame-sofa.jpg','frame-kitchen.j
         <h2 id="svc-title">Cleaning services in {a.name}</h2>
       </div>
       <ServiceRows items={focus} cityName={a.name} />
+      {local.length > 0 && (
+        <div class="panel" style="margin-top:24px">
+          <h3>{a.name} service guides</h3>
+          <ul class="list-check">{local.map(({ c, s }) => <li><Icon name="check" /><a href={comboHref(c.city, c.service)}>{s.name} in {a.name}, VA</a></li>)}</ul>
+        </div>
+      )}
     </div>
   </section>
 
