@@ -36,8 +36,13 @@ export const business = {
   ],
   /** Current site says "Licensed & Insured Team" and "Insured & Bonded". Pending proof (license #, insurer). */
   credentials: 'Licensed, insured & bonded',
-  // Add Google Business Profile (https://maps.google.com/?cid=...), Facebook, Yelp, BBB once confirmed.
-  sameAs: [] as string[],
+  /** Google Business Profile (verified listing) and its write-a-review link (also served at /review/). */
+  google: {
+    profile: 'https://maps.google.com/?cid=11330560409921702994',
+    review: 'https://g.page/r/CVLMfDOpPD6dEBM/review',
+  },
+  // Add Facebook, Yelp and BBB here once confirmed.
+  sameAs: ['https://maps.google.com/?cid=11330560409921702994'] as string[],
 } as const;
 
 export const flags = {

@@ -1,4 +1,9 @@
 # Old React-site URLs → new pages (301). www → apex is a Cloudflare redirect rule (see README).
+
+# Short link for asking customers for a Google review (easy to say on the phone).
+/review   https://g.page/r/CVLMfDOpPD6dEBM/review   302
+/review/  https://g.page/r/CVLMfDOpPD6dEBM/review   302
+
 /GetQuote           /contact/                 301
 /getquote           /contact/                 301
 /Services           /services/                301
