@@ -28,9 +28,9 @@ export const areas: Area[] = [
     name: 'Chesapeake',
     isBase: true,
     note: 'Our home base. House cleaning, deep cleaning, move-out and commercial cleaning across the city.',
-    title: 'Cleaning Services in Chesapeake, VA | Clean Solutions',
+    title: 'House Cleaning Services in Chesapeake, VA | Clean Solutions',
     description:
-      'Chesapeake-based house cleaning, deep cleaning, move in/out and office cleaning. Serving Great Bridge, Greenbrier, Western Branch, Deep Creek and more. Free quote.',
+      'Chesapeake house cleaning services from a local team: recurring and one-time house cleaning, deep cleaning, move in/out and office cleaning. Serving Great Bridge, Greenbrier, Western Branch, Deep Creek and more. Free quote.',
     answer:
       'Clean Solutions is a cleaning company based in Chesapeake, Virginia. We clean homes, rentals, new construction and offices across Chesapeake, from Great Bridge and Greenbrier to Western Branch and Deep Creek.',
     intro: [
