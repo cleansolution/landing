@@ -20,6 +20,8 @@ export interface Area {
   localTips: { title: string; text: string }[];
   faqs: Faq[];
   isBase?: boolean;
+  /** Optional link to the page that should rank for the city's main query (avoids two pages competing). */
+  homeLink?: { lead: string; text: string; href: string };
 }
 
 export const areas: Area[] = [
@@ -28,9 +30,10 @@ export const areas: Area[] = [
     name: 'Chesapeake',
     isBase: true,
     note: 'Our home base. House cleaning, deep cleaning, move-out and commercial cleaning across the city.',
-    title: 'House Cleaning Services in Chesapeake, VA | Clean Solutions',
+    title: 'Local Cleaning Company in Chesapeake, VA | Clean Solutions',
     description:
-      'Chesapeake house cleaning services from a local team: recurring and one-time house cleaning, deep cleaning, move in/out and office cleaning. Serving Great Bridge, Greenbrier, Western Branch, Deep Creek and more. Free quote.',
+      'Cleaning company based in Chesapeake, VA, serving Great Bridge, Greenbrier, Western Branch, Deep Creek, Hickory and Grassfield: homes, move-outs, new construction and offices. Call (757) 305-8237.',
+    homeLink: { lead: 'Looking for recurring or one-time house cleaning?', text: 'See our house cleaning services in Chesapeake', href: '/' },
     answer:
       'Clean Solutions is a cleaning company based in Chesapeake, Virginia. We clean homes, rentals, new construction and offices across Chesapeake, from Great Bridge and Greenbrier to Western Branch and Deep Creek.',
     intro: [

@@ -105,15 +105,16 @@ export const services: Service[] = [
     category: 'Residential',
     icon: 'box',
     short: 'Empty-home cleaning that gets a property ready for handoff, inspection or your first night in a new home.',
-    title: 'Move In & Move Out Cleaning in Chesapeake, VA | Clean Solutions',
+    title: 'Move-Out & Move-In Cleaning Services | Chesapeake, VA',
     description:
-      'Move-in and move-out cleaning in Chesapeake and Hampton Roads for tenants, homeowners, landlords and realtors. Inside cabinets, appliances and closets. Free quote.',
-    h1: 'Move In & Move Out Cleaning in Chesapeake, VA',
+      'Move out cleaning services in Chesapeake, VA for tenants, homeowners, landlords and realtors: inside cabinets, fridge, oven and closets, ready for the final walkthrough. Free quote.',
+    h1: 'Move-Out & Move-In Cleaning Services in Chesapeake, VA',
     answer:
       'Move-in and move-out cleaning is a detailed cleaning of an empty home, including inside cabinets, closets and appliances, so the property is ready for a final walkthrough, new tenants or your own move-in day.',
     intro: [
       'Moving is stressful enough without scrubbing an empty house at midnight. We clean the property while it is empty, when every cabinet, drawer and corner can be reached.',
       'Tenants use it to leave a rental ready for inspection, homeowners before listing or closing, and landlords and property managers between tenants.',
+      'Moving with PCS orders or at the end of a lease? Book as soon as you know your walkthrough date. End-of-month dates fill first in Chesapeake and the rest of Hampton Roads.',
     ],
     idealFor: ['Tenants preparing for a final walkthrough', 'Homeowners selling or buying', 'Landlords and property managers between tenants', 'Realtors preparing a listing'],
     includes: [
@@ -126,6 +127,9 @@ export const services: Service[] = [
       { q: 'Does the home need to be empty?', a: 'It is best if furniture and boxes are already out. That way we can reach inside cabinets, closets and every floor area.' },
       { q: 'Do you work with landlords and property managers?', a: 'Yes. We clean between tenants and can coordinate access with you directly.' },
       { q: 'How soon can you come?', a: 'Same-day or urgent cleanings depend on availability. Call us as early as possible to reserve a date that matches your move.' },
+      { q: 'Can a move-out cleaning help with my security deposit?', a: 'A detailed move-out cleaning leaves the home ready for the final walkthrough, which is what landlords check. The deposit decision is up to your landlord, but if something we cleaned is not right, tell us within 24 hours and we will make it right.' },
+      { q: 'Do you clean inside the refrigerator and oven?', a: 'Yes. Inside the refrigerator and oven, inside cabinets and drawers, and inside closets are part of every move-in and move-out cleaning.' },
+      { q: 'Can you clean my new home before I move in?', a: 'Yes. A move-in cleaning before you unpack means every cabinet, closet and bathroom is clean before your things go in.' },
     ],
     status: 'confirmed',
   },
@@ -198,17 +202,18 @@ export const services: Service[] = [
     category: 'Commercial',
     icon: 'building',
     short: 'Routine office and commercial cleaning: workstations, restrooms, high-touch points, floors and trash.',
-    title: 'Commercial & Office Cleaning in Chesapeake, VA | Clean Solutions',
+    title: 'Office & Commercial Cleaning Services | Chesapeake, VA',
     description:
-      'Office and commercial cleaning in Chesapeake and Hampton Roads: workstations, restrooms, high-touch sanitizing, floors and trash. Free quote.',
-    h1: 'Commercial & Office Cleaning in Chesapeake, VA',
+      'Office cleaning service and commercial cleaning in Chesapeake, VA: workstations, restrooms, break rooms, high-touch sanitizing, floors and trash on a set schedule. Free quote: (757) 305-8237.',
+    h1: 'Commercial & Office Cleaning Services in Chesapeake, VA',
     answer:
       'Clean Solutions provides routine commercial and office cleaning in Chesapeake and Hampton Roads, including workstations, common areas, restrooms, high-touch sanitizing, floor care and trash removal, on a schedule that fits your business.',
     intro: [
       'Clients and employees judge a business by its restrooms and lobby. A consistent cleaning schedule keeps your space presentable and healthier for everyone who walks in.',
       'We clean offices, small businesses and commercial spaces on a weekly, bi-weekly or custom schedule, and adapt the checklist to the areas that see the most traffic.',
+      'Our team is based in Chesapeake, so offices in Greenbrier, Great Bridge, Western Branch and the rest of the city get a local crew that knows the area, plus coverage in Virginia Beach, Norfolk, Portsmouth and Suffolk. We bring all supplies and equipment.',
     ],
-    idealFor: ['Offices and professional suites', 'Small businesses and storefronts', 'Common areas and lobbies', 'Spaces that need high-touch sanitizing'],
+    idealFor: ['Offices and professional suites', 'Small businesses and storefronts', 'Dental offices: front desk, waiting room and restrooms', 'Property managers: lobbies and common areas', 'Spaces that need high-touch sanitizing'],
     includes: [
       { area: 'Work areas', items: ['Desks and workstations dusted', 'Common areas and break rooms', 'Trash and recycling emptied', 'Floors vacuumed and mopped'] },
       { area: 'Restrooms', items: ['Toilets, sinks and mirrors cleaned', 'High-touch points sanitized', 'Floors mopped'] },
@@ -218,6 +223,10 @@ export const services: Service[] = [
     faqs: [
       { q: 'Can you clean after business hours?', a: 'Tell us your preferred schedule when you request a quote and we will confirm availability.' },
       { q: 'Can we customize the cleaning plan?', a: 'Yes. We build the plan around your high-traffic areas and priorities, and quote it based on your space.' },
+      { q: 'How often should an office be cleaned?', a: 'Most offices book weekly or bi-weekly cleaning. Busy spaces with a lot of foot traffic, shared kitchens or public restrooms usually need more frequent visits. We suggest a schedule after looking at your space.' },
+      { q: 'Do you bring cleaning supplies and equipment?', a: 'Yes. We bring all supplies and equipment. If your business needs specific products, let us know when you request the quote.' },
+      { q: 'Do you clean dental and professional offices?', a: 'Yes. We clean dental and professional offices, including the front desk, waiting room, break room and restrooms, on a schedule that works around your patients and staff.' },
+      { q: 'Do you offer commercial cleaning outside Chesapeake?', a: 'Yes. We are based in Chesapeake and also clean offices and commercial spaces in Virginia Beach, Norfolk, Portsmouth and Suffolk.' },
     ],
     status: 'confirmed',
   },

@@ -435,3 +435,7 @@ body { background: var(--ice); }
   .vhero__h1 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); max-width: none; }
   .vhero__display { font-size: 1.2rem; }
 }
+
+/* Chesapeake page: link to the page that ranks for "house cleaning services Chesapeake" */
+.home-link { margin: 4px 0 0; font-weight: 600; color: var(--ink); }
+.home-link a { color: var(--brand); }

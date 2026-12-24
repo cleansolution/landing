@@ -47,6 +47,7 @@ const heroBg = await bgVars(['frame-floor.jpg','frame-sofa.jpg','frame-kitchen.j
           <h1>Cleaning Services in <span class="swipe">{a.name}, VA</span></h1>
           <p class="answer">{a.answer}</p>
           <div class="prose" style="margin-top:20px">{a.intro.map((p) => <p>{p}</p>)}</div>
+          {a.homeLink && <p class="home-link">{a.homeLink.lead} <a href={a.homeLink.href}>{a.homeLink.text}</a>.</p>}
           <div class="btn-row">
             <a class="btn btn--primary" href="#quote">Get Your Quote <Icon name="arrow" /></a>
             <a class="btn btn--ghost" href={business.phone.href} data-track="call_click"><Icon name="phone" />{business.phone.display}</a>
