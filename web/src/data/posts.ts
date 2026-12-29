@@ -44,7 +44,7 @@ export const posts: Post[] = [
       'A good turnover in a Virginia Beach rental follows the same order every time: strip the beds, start the laundry, clean bathrooms and kitchen, remove sand from entry to bedrooms, then stage and photograph. Near the beach, sand and damp towels need their own step, because a normal vacuum pass leaves both behind.',
     image: 'cms-slider-img2-20260220230257.jpg',
     imageAlt: 'Host handing over the keys to a rental home',
-    published: '2026-12-28',
+    published: '2026-12-29',
     sections: [
       {
         h2: 'Start with the clock: check-out, laundry, check-in',
@@ -108,7 +108,7 @@ export const posts: Post[] = [
       'Clean the home after your furniture is out and before you return the keys, working from the top down: cabinets and appliances first, floors last. In Virginia, your landlord has 45 days to send you an itemized statement and any deposit due, and you have the right to be present at the move-out inspection if you ask in writing.',
     image: 'cms-slider-img1-20260220230141.jpg',
     imageAlt: 'Moving boxes in an empty living room',
-    published: '2026-12-28',
+    published: '2026-12-29',
     sections: [
       {
         h2: 'Your timeline before you return the keys',
@@ -155,6 +155,73 @@ export const posts: Post[] = [
       { href: '/service-areas/norfolk/', text: 'All cleaning services in Norfolk' },
     ],
     cta: 'Have a walkthrough date?',
+  },
+  {
+    slug: 'what-affects-house-cleaning-cost-chesapeake',
+    title: 'What Affects House Cleaning Cost in Chesapeake, VA?',
+    description:
+      'What makes a house cleaning quote go up or down in Chesapeake: size, condition, frequency, pets and extras, plus what to send to get an exact price.',
+    h1: 'What Affects the Cost of House Cleaning in Chesapeake, VA?',
+    short: 'What moves a quote up or down, how to compare two quotes, and what to send to get an exact price.',
+    answer:
+      'The cost of a house cleaning in Chesapeake depends mainly on the size of the home, its current condition, the type of cleaning and how often you book. Recurring visits cost less per visit than a one-time cleaning, because the home never has time to build up grime.',
+    image: 'bright-kitchen.jpg',
+    imageAlt: 'Bright, clean kitchen',
+    published: '2026-12-29',
+    sections: [
+      {
+        h2: 'What makes the price go up or down',
+        groups: [
+          { h3: 'It usually costs more when', items: ['The home has more bedrooms and, above all, more bathrooms', 'It has been a long time since the last detailed cleaning', 'There is heavy buildup in the kitchen, showers or grout', 'Pets leave hair on floors, stairs and furniture', 'You add extras, such as inside the oven, inside the refrigerator or interior windows'] },
+          { h3: 'It usually costs less when', items: ['You book weekly, bi-weekly or monthly instead of once', 'Counters and floors are picked up before we arrive', 'You tell us which rooms to skip'] },
+        ],
+      },
+      {
+        h2: 'The type of cleaning matters as much as the size',
+        paragraphs: [
+          'Two homes with the same square footage can get very different quotes if they need different work.',
+        ],
+        groups: [
+          { h3: 'From less to more detail', items: ['Regular house cleaning keeps up a home that is already in good shape', 'Deep cleaning adds baseboards, door frames, vents, grout and buildup, so it takes longer', 'Move-out cleaning covers the empty home, including inside cabinets, closets, the refrigerator and the oven', 'Post-construction cleaning removes fine dust in phases'] },
+        ],
+        after:
+          'If your home has gone a while without a professional cleaning, the first visit is usually a <a href="/services/deep-cleaning/">deep cleaning</a>, followed by a regular schedule.',
+      },
+      {
+        h2: 'What this looks like in Chesapeake homes',
+        paragraphs: [
+          'Many Chesapeake homes are single-family houses with large kitchens and several bathrooms, and those are the rooms that take the most time. Spring adds pollen on sills, fans and floors, so a visit in April or May can need more work than the same visit in winter.',
+          'For homes with three or more bathrooms, a bi-weekly schedule keeps the time and cost per visit lower than occasional deep cleanings.',
+        ],
+      },
+      {
+        h2: 'How to compare two quotes',
+        groups: [
+          { h3: 'Ask every company the same questions', items: ['Which rooms and tasks are on the checklist, in writing?', 'Are supplies and equipment included?', 'Is the price for one visit or for a recurring plan?', 'What counts as an extra?', 'What happens if something is not right?'] },
+        ],
+        after:
+          'With Clean Solutions, supplies and equipment are included, every visit follows a checklist, and if something is not right you tell us within 24 hours and we make it right.',
+      },
+      {
+        h2: 'What to send to get an exact price',
+        groups: [
+          { h3: 'Have this ready', items: ['Your address or neighborhood', 'Bedrooms, bathrooms and approximate square footage', 'When the home was last professionally cleaned', 'Pets, and any extras you want', 'How often you would like us to come'] },
+        ],
+        after:
+          'Send it through the <a href="/contact/#quote">quote form</a> or call <a href="tel:+17573058237" data-track="call_click">(757) 305-8237</a>. You can also see everything we do on our page for <a href="/service-areas/chesapeake/">cleaning services in Chesapeake</a>.',
+      },
+    ],
+    faqs: [
+      { q: 'Why do you not publish a fixed price?', a: 'Because two homes of the same size can need very different work. A short description of your home gets you a price for your actual space instead of a range.' },
+      { q: 'Is it cheaper to book recurring cleaning?', a: 'Per visit, yes. Weekly, bi-weekly and monthly visits cost less per visit than one-time cleanings because there is less buildup each time.' },
+      { q: 'Do I have to buy the cleaning supplies?', a: 'No. We bring all supplies and equipment. If you prefer a specific product, leave it out with a note and we will use it.' },
+    ],
+    links: [
+      { href: '/service-areas/chesapeake/', text: 'Cleaning services in Chesapeake, VA' },
+      { href: '/services/house-cleaning/', text: 'House cleaning: full checklist' },
+      { href: '/services/deep-cleaning/', text: 'Deep cleaning: what it adds' },
+    ],
+    cta: 'Want the exact price for your home?',
   },
 ];
 
