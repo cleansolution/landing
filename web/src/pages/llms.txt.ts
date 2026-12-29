@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { business } from '../config/site';
 import { services, serviceHref, generalFaqs } from '../data/services';
 import { areas, areaHref } from '../data/areas';
+import { posts, postHref } from '../data/posts';
 import { pendingPaths } from '../config/indexing.mjs';
 
 /**
@@ -31,6 +32,10 @@ ${live.map((s) => `- [${s.name}](${abs(serviceHref(s.slug))}): ${s.answer}`).joi
 ## Service areas
 
 ${areas.map((a) => `- [${a.name}, VA](${abs(areaHref(a.slug))}): ${a.note} Neighborhoods: ${a.neighborhoods.join(', ')}.`).join('\n')}
+
+## Articles
+
+${posts.map((p) => `- [${p.h1}](${abs(postHref(p.slug))}): ${p.short}`).join('\n')}
 
 ## FAQ
 

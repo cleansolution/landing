@@ -68,7 +68,7 @@ export const areas: Area[] = [
       'Sand gets everywhere at the beach. Our turnover and deep cleaning checklists put extra attention on floors, entryways, showers and outdoor-facing doors.',
     ],
     neighborhoods: ['Kempsville', 'Princess Anne', 'Red Mill', 'Great Neck', 'Oceanfront', 'Sandbridge', 'Lynnhaven', 'Salem'],
-    focus: ['airbnb-cleaning', 'house-cleaning', 'deep-cleaning', 'move-in-move-out-cleaning'],
+    focus: ['airbnb-cleaning', 'house-cleaning', 'deep-cleaning', 'move-in-move-out-cleaning', 'post-construction-cleaning'],
     localTips: [
       { title: 'Summer turnovers', text: 'From Memorial Day to Labor Day, Saturday turnovers book quickly. Hosts who share their calendar early get first pick of cleaning slots.' },
       { title: 'Sand and humidity', text: 'Coastal humidity and sand wear down floors and grout. A deep cleaning after the rental season keeps the property ready for next year.' },
@@ -76,6 +76,8 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Do you clean vacation rentals at the Oceanfront?', a: 'Yes. We provide turnover cleaning for Airbnb and vacation rentals in Virginia Beach, depending on availability. Share your turnover window when requesting a quote.' },
       { q: 'Do you offer regular house cleaning in Virginia Beach?', a: 'Yes. Weekly, bi-weekly, monthly and one-time house cleaning are available in Virginia Beach.' },
+      { q: 'Do you do move-in and move-out cleaning in Virginia Beach?', a: 'Yes, for renters, homeowners and landlords. It includes inside cabinets, closets, the refrigerator and the oven. Book as soon as you have your walkthrough date.' },
+      { q: 'Can you clean after a remodel in Virginia Beach?', a: 'Yes. Our post-construction cleaning removes the fine dust left on vents, window tracks, cabinets and floors after a remodel or new build.' },
     ],
   },
   {
@@ -92,7 +94,7 @@ export const areas: Area[] = [
       'With many renters, students and military families, move-in and move-out cleanings are common in Norfolk. Businesses downtown book routine office cleaning.',
     ],
     neighborhoods: ['Ghent', 'Larchmont', 'Colonial Place', 'Ocean View', 'Downtown', 'Park Place', 'Wards Corner'],
-    focus: ['move-in-move-out-cleaning', 'house-cleaning', 'commercial-cleaning', 'deep-cleaning'],
+    focus: ['move-in-move-out-cleaning', 'house-cleaning', 'commercial-cleaning', 'airbnb-cleaning', 'post-construction-cleaning', 'deep-cleaning'],
     localTips: [
       { title: 'Apartment move-outs', text: 'Many Norfolk leases end on the last day of the month. Book your move-out cleaning a week or two before to secure a date.' },
       { title: 'Historic homes', text: 'Older homes have detailed trim, original floors and radiators. Tell us about them in your quote request so we bring the right tools.' },
@@ -100,6 +102,8 @@ export const areas: Area[] = [
     faqs: [
       { q: 'Do you clean apartments in Norfolk?', a: 'Yes. We clean apartments, condos and houses in Norfolk, including move-in and move-out cleanings.' },
       { q: 'Do you offer office cleaning in Downtown Norfolk?', a: 'Yes. We provide routine office and commercial cleaning in Norfolk on a schedule that fits your business.' },
+      { q: 'Do you clean Airbnb and vacation rentals in Norfolk?', a: 'Yes. We do turnover cleaning for short-term rentals in Norfolk, including Ghent, Downtown and Ocean View, depending on availability. Send us your check-out and check-in times.' },
+      { q: 'Do you offer post-construction cleaning in Norfolk?', a: 'Yes. We clean homes and commercial spaces after remodels and new builds, including the plaster and drywall dust common in older Norfolk homes.' },
     ],
   },
   {

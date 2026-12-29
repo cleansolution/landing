@@ -12,6 +12,7 @@ import CtaBand from '../../../components/CtaBand.astro';
 import { combos, comboHref, combosForCity, type Combo } from '../../../data/combos';
 import { getArea, areaHref, type Area } from '../../../data/areas';
 import { getService, serviceHref, type Service } from '../../../data/services';
+import { postsFor, postHref } from '../../../data/posts';
 import { business } from '../../../config/site';
 import { breadcrumbs, faqPage, serviceSchema } from '../../../lib/schema';
 
@@ -101,6 +102,7 @@ const heroBg = await bgVars(['frame-kitchen.jpg', 'frame-floor.jpg', 'frame-sofa
       <ul class="list-check">
         <li><Icon name="check" /><a href={areaHref(a.slug)}>All cleaning services in {a.name}, VA</a></li>
         <li><Icon name="check" /><a href={serviceHref(s.slug)}>{s.name}: full service details</a></li>
+        {postsFor(comboHref(c.city, c.service)).map((p) => <li><Icon name="check" /><a href={postHref(p.slug)}>{p.h1}</a></li>)}
         {siblings.map((x) => {
           const xs = getService(x.service) as Service;
           return <li><Icon name="check" /><a href={comboHref(x.city, x.service)}>{xs.name} in {a.name}</a></li>;

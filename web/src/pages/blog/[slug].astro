@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { bgVars, img } from '../../lib/images';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import TickList from '../../components/TickList.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { posts, postHref, formatDate, type Post } from '../../data/posts';
+import { breadcrumbs, faqPage, orgId } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Post };
+const site = Astro.site!;
+const url = new URL(postHref(p.slug), site).href;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: p.h1, href: postHref(p.slug) },
+];
+const article = {
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: p.h1,
+  description: p.description,
+  datePublished: p.published,
+  dateModified: p.published,
+  image: new URL(img(p.image).src, site).href,
+  mainEntityOfPage: url,
+  author: { '@id': orgId(site) },
+  publisher: { '@id': orgId(site) },
+  inLanguage: 'en-US',
+};
+const others = posts.filter((x) => x.slug !== p.slug);
+const heroBg = await bgVars('frame-floor.jpg');
+---
+<Base title={p.title} description={p.description} ogType="article" schema={[article, breadcrumbs(crumbs, site), faqPage(p.faqs)]}>
+  <article>
+    <header class="page-hero page-hero--dark" style={heroBg}>
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} />
+        <div style="max-width:820px;margin-top:18px">
+          <span class="eyebrow"><span>By the Clean Solutions team · <time datetime={p.published}>{formatDate(p.published)}</time></span></span>
+          <h1>{p.h1}</h1>
+          <p class="answer">{p.answer}</p>
+        </div>
+      </div>
+    </header>
+    <div class="section">
+      <div class="wrap post">
+        <Image class="post__img" src={img(p.image)} alt={p.imageAlt} widths={[400, 640, 960]} sizes="(max-width: 860px) 92vw, 760px" loading="eager" />
+        {p.sections.map((s) => (
+          <section>
+            <h2>{s.h2}</h2>
+            {s.paragraphs?.map((t) => <p set:html={t} />)}
+            {s.groups?.map((g) => (<div class="post__group"><h3>{g.h3}</h3><TickList items={g.items} /></div>))}
+            {s.after && <p set:html={s.after} />}
+          </section>
+        ))}
+        <section>
+          <h2>Common questions</h2>
+          <Faq faqs={p.faqs} />
+        </section>
+        <aside class="panel" aria-label="Related pages">
+          <h2>Related</h2>
+          <ul class="list-check">
+            {p.links.map((l) => <li><Icon name="check" /><a href={l.href}>{l.text}</a></li>)}
+            {others.map((o) => <li><Icon name="check" /><a href={postHref(o.slug)}>{o.h1}</a></li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <CtaBand title={p.cta} />
+</Base>

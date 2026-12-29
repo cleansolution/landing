@@ -35,6 +35,8 @@ export const combos: Combo[] = [
       { q: 'Do you clean Airbnbs at the Oceanfront and Sandbridge?', a: 'Yes. We clean short-term rentals across Virginia Beach, including the Oceanfront, Sandbridge and Lynnhaven, depending on availability.' },
       { q: 'Can you clean on same-day turnovers?', a: 'Tell us your check-out and check-in times when you request a quote and we will confirm whether we can cover that window.' },
       { q: 'When should I book summer turnovers?', a: 'As early as possible. From Memorial Day to Labor Day, Saturday turnovers in Virginia Beach book quickly.' },
+      { q: 'Do you clean VRBO homes and other short-term rentals?', a: 'Yes. The service is the same for Airbnb, VRBO and direct bookings: one checklist, followed at every turnover, plus your own notes and staging photos.' },
+      { q: 'Do you change the linens?', a: 'We make the beds with fresh linens. Tell us how many sets you keep at the property and whether laundry is done on site, because it changes the time and the quote.' },
     ],
   },
   {

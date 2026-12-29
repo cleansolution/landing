@@ -160,6 +160,8 @@ export const services: Service[] = [
     faqs: [
       { q: 'Can you clean between same-day check-out and check-in?', a: 'Yes, depending on availability. Share your booking calendar and turnover window when you request a quote.' },
       { q: 'Do you follow my own checklist?', a: 'Yes. Send us your checklist and staging photos and we will follow them on every turnover.' },
+      { q: 'Which cities do you cover for Airbnb and vacation rental cleaning?', a: 'We are based in Chesapeake and clean short-term rentals in Virginia Beach, Norfolk, Portsmouth and Suffolk too, from Oceanfront condos to Ghent apartments. Call to confirm your address.' },
+      { q: 'What do you need from me before the first turnover?', a: 'The number of bedrooms, bathrooms and beds, your check-out and check-in times, access instructions, and where you keep linens and supplies. Photos of how each room should look help us stage it your way.' },
     ],
     status: 'confirmed',
   },
@@ -191,6 +193,8 @@ export const services: Service[] = [
     faqs: [
       { q: 'When should post-construction cleaning be scheduled?', a: 'Once the major work is finished. We can schedule the phases around your project timeline and final inspection.' },
       { q: 'Do you clean commercial build-outs?', a: 'Yes. We clean residential and commercial projects. Tell us the square footage and deadline when you request a quote.' },
+      { q: 'Do you offer construction cleanup in Norfolk and Virginia Beach?', a: 'Yes. We are based in Chesapeake and also clean after remodels and new builds in Norfolk, Virginia Beach, Portsmouth and Suffolk.' },
+      { q: 'Is one visit enough after a small remodel?', a: 'Often, yes. A bathroom or kitchen remodel may only need a detail clean, while a new build usually benefits from all three phases. Tell us what was done and how much dust is left and we will suggest the right scope.' },
     ],
     status: 'confirmed',
   },
