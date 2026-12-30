@@ -93,6 +93,8 @@ export const services: Service[] = [
     faqs: [
       { q: 'What is the difference between deep cleaning and regular cleaning?', a: 'Regular cleaning maintains a home that is already in good shape. Deep cleaning adds detail work such as baseboards, buildup removal, door frames, vents and grout, and takes longer.' },
       { q: 'How long does a deep cleaning take?', a: 'It depends on the size and condition of the home. We estimate the time when we prepare your quote.' },
+      { q: 'What does a kitchen and bathroom deep cleaning include?', a: 'In the kitchen: degreasing the stovetop and backsplash, hand-wiping cabinet fronts, the microwave inside and out, and behind movable items. In the bathroom: soap scum, hard-water buildup, grout lines, shower doors and tracks, and behind the toilet.' },
+      { q: 'Should I book a deep cleaning or a move-in cleaning?', a: 'If the home is empty, book a move-in cleaning, which includes the inside of cabinets, closets, the refrigerator and the oven. If you already live there, book a deep cleaning.' },
       { q: 'Do you use safe products?', a: 'Our team is trained and uses safe, eco-friendly products to protect your home and belongings.' },
     ],
     status: 'confirmed',
@@ -192,6 +194,7 @@ export const services: Service[] = [
     priceFactors: ['Square footage', 'Type of project (remodel or new build)', 'Amount of dust and debris', 'Number of phases and project timeline'],
     faqs: [
       { q: 'When should post-construction cleaning be scheduled?', a: 'Once the major work is finished. We can schedule the phases around your project timeline and final inspection.' },
+      { q: 'What does post-construction cleaning include?', a: 'Debris removal, fine dust taken off every surface, cabinets inside and out, interior windows, sills and tracks, stickers and residue, and a final pass over floors, glass and fixtures before the walkthrough.' },
       { q: 'Do you clean commercial build-outs?', a: 'Yes. We clean residential and commercial projects. Tell us the square footage and deadline when you request a quote.' },
       { q: 'Do you offer construction cleanup in Norfolk and Virginia Beach?', a: 'Yes. We are based in Chesapeake and also clean after remodels and new builds in Norfolk, Virginia Beach, Portsmouth and Suffolk.' },
       { q: 'Is one visit enough after a small remodel?', a: 'Often, yes. A bathroom or kitchen remodel may only need a detail clean, while a new build usually benefits from all three phases. Tell us what was done and how much dust is left and we will suggest the right scope.' },

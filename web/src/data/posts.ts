@@ -34,6 +34,370 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'what-affects-office-cleaning-cost-chesapeake',
+    title: 'What Affects Office Cleaning Cost in Chesapeake, VA?',
+    description:
+      'What moves an office cleaning quote in Chesapeake: restrooms, layout, foot traffic, frequency and schedule, plus what to have ready for an exact price.',
+    h1: 'What Affects the Cost of Office Cleaning in Chesapeake, VA?',
+    short: 'Why two offices of the same size get different quotes, and what to have ready before you ask for one.',
+    answer:
+      'Office cleaning cost in Chesapeake depends mainly on how often you book, how many restrooms and kitchens you have, and how much foot traffic the space gets. Square footage matters too, but a small office with a busy public restroom can take longer than a larger one with ten quiet desks.',
+    image: 'project-img2.jpg',
+    imageAlt: 'Cleaner vacuuming the carpet between desks in an office',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'The six things that move an office cleaning quote',
+        groups: [
+          { h3: 'About the space', items: ['Restrooms: how many, and whether the public uses them', 'Kitchens and break rooms, which need more work than a row of desks', 'Layout: private offices take longer than one open room of the same size', 'Floors: carpet is vacuumed, while hard floors are vacuumed and mopped'] },
+          { h3: 'About the schedule', items: ['Frequency: weekly, bi-weekly or a custom plan', 'Access: whether we clean during the day or need to agree on an after-hours visit'] },
+        ],
+      },
+      {
+        h2: 'Cost per visit and cost per month are different questions',
+        paragraphs: [
+          'More frequent visits raise the monthly total, but each visit usually takes less time because less dirt has built up. Fewer visits lower the monthly total, and each one has more to catch up on.',
+          'If you are comparing two frequencies, ask for both prices, per visit and per month. It is the only way to see what you gain or lose with each one.',
+        ],
+      },
+      {
+        h2: 'Three Chesapeake offices, three different quotes',
+        groups: [
+          { h3: 'What takes the time in each one', items: ['A professional suite in Greenbrier: desks, a conference room and a shared kitchen, so dusting, floors and the break room lead the list', 'A storefront in Great Bridge: the entry and the front counter, where rain and pollen come in with every customer', 'A dental office in Western Branch: the waiting room, the front desk and the restrooms patients use all day'] },
+        ],
+        after: 'These are examples of how the work changes, not customer cases. Your quote is based on your own space.',
+      },
+      {
+        h2: 'Compare quotes line by line',
+        groups: [
+          { h3: 'Ask each company', items: ['Which tasks are done on every visit, and which only from time to time?', 'Are supplies and equipment included?', 'Who restocks paper and soap, and who pays for it?', 'What happens if a visit falls on a holiday?', 'How do I report something that was missed?'] },
+        ],
+        after:
+          'With Clean Solutions, supplies and equipment are included and the plan is built around your priorities. If something is not right, tell us within 24 hours and we will make it right. To see the tasks themselves, use our <a href="/blog/office-cleaning-checklist/">office cleaning checklist</a>.',
+      },
+      {
+        h2: 'What to have ready for an exact price',
+        groups: [
+          { h3: 'Five details are enough', items: ['Address and approximate square footage', 'Number of restrooms and kitchens', 'How many people work there, and whether customers come in', 'Type of floors', 'The days and hours that suit you'] },
+        ],
+        after:
+          'Send them through the <a href="/contact/#quote">quote form</a> or call <a href="tel:+17573058237" data-track="call_click">(757) 305-8237</a>. The full service is on our page for <a href="/services/commercial-cleaning/">commercial and office cleaning in Chesapeake</a>.',
+      },
+    ],
+    faqs: [
+      { q: 'Is office cleaning priced by the hour or by the square foot?', a: 'Companies use both. We quote your specific space, based on its size, restrooms, frequency and schedule.' },
+      { q: 'How can I lower the cost without lowering the standard?', a: 'Keep restrooms, the kitchen and high-touch points on every visit, and move tasks such as detailed dusting to a less frequent rotation. Clear desks help too, because nobody has to work around papers.' },
+      { q: 'Do you quote small offices?', a: 'Yes. Tell us the size of the office and how often you would like it cleaned, and we will send you a free quote.' },
+    ],
+    links: [
+      { href: '/services/commercial-cleaning/', text: 'Commercial and office cleaning in Chesapeake, VA' },
+      { href: '/service-areas/chesapeake/', text: 'All cleaning services in Chesapeake' },
+    ],
+    cta: 'Want the exact price for your office?',
+  },
+  {
+    slug: 'what-does-post-construction-cleaning-include',
+    title: 'What Does Post-Construction Cleaning Include? | Checklist',
+    description:
+      'What post-construction cleaning includes in each of its three phases, what stays with the contractor, and when to book it after a remodel or new build.',
+    h1: 'What Does Post-Construction Cleaning Include?',
+    short: 'The three phases, what the contractor should finish first, and how to check the result before you move furniture in.',
+    answer:
+      'Post-construction cleaning includes removing leftover debris, taking fine dust off every surface, cleaning cabinets, windows and fixtures, and a final pass before the walkthrough. It is done in up to three phases: rough clean, detail clean and final touch-up.',
+    image: 'slider-img3.jpg',
+    imageAlt: 'Kitchen with new cabinets and a ladder at the end of a renovation',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'What is included in each phase',
+        groups: [
+          { h3: 'Phase 1: rough clean', items: ['Debris and leftover materials removed', 'Floors swept and vacuumed', 'Large surfaces wiped so the trades can finish their work'] },
+          { h3: 'Phase 2: detail clean', items: ['Dust removed from vents, door frames and light fixtures', 'Windows, sills and tracks', 'Cabinets and drawers, inside and out', 'Stickers and residue removed from glass, appliances and fixtures'] },
+          { h3: 'Phase 3: final touch-up', items: ['Dust that settled after the detail clean', 'Floors mopped', 'Glass and fixtures polished for the walkthrough'] },
+        ],
+      },
+      {
+        h2: 'Why the dust comes back the next day',
+        paragraphs: [
+          'Drywall dust is fine enough to stay in the air and land hours later. That is why a room that looked clean in the afternoon can have a white film the next morning, and why the last pass is a separate step.',
+          'Two things help before the cleaning starts: ask your contractor to finish all sanding first, and check whether the HVAC filter needs changing, because a loaded filter keeps moving dust around the house.',
+        ],
+      },
+      {
+        h2: 'What should be finished before cleaning day',
+        groups: [
+          { h3: 'This part belongs to the contractor', items: ['Sanding, painting and caulking done and dry', 'Tools and unused materials out of the rooms', 'Water and power working', 'Paint, solvents and other hazardous waste taken away'] },
+        ],
+        after:
+          'If your home was built before 1978, ask about lead paint as well. The EPA requires anyone paid to disturb painted surfaces in those homes to be certified and to use lead-safe practices; you can read it on the <a href="https://www.epa.gov/lead/lead-renovation-repair-and-painting-program" rel="noopener" target="_blank">EPA page about the renovation rule</a>. That cleanup is part of the contractor’s job and comes before a regular post-construction cleaning.',
+      },
+      {
+        h2: 'One visit or three?',
+        paragraphs: [
+          'A bathroom or kitchen remodel often needs only the detail clean. A new build, or a renovation that touched several rooms, usually benefits from all three phases, because different trades keep working in between.',
+          'In Suffolk, where many homes are new, the work is mostly dust and stickers in an empty house. In Norfolk, a remodel often happens in an older home with people living in it, so keeping dust out of the other rooms matters just as much. See how we work in each city: <a href="/service-areas/norfolk/post-construction-cleaning/">post-construction cleaning in Norfolk</a> and <a href="/service-areas/suffolk/post-construction-cleaning/">new construction cleaning in Suffolk</a>.',
+        ],
+      },
+      {
+        h2: 'How to check the result in five minutes',
+        groups: [
+          { h3: 'Look where dust hides', items: ['Run a dark cloth along the top of a door frame', 'Open two drawers and look in the back corners', 'Slide a window and check the track', 'Look across the counter from the side, against the light', 'Open the cabinet under the sink'] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How soon after construction can you clean?', a: 'Once sanding, painting and installation are finished. If work continues in part of the home, we can plan the cleaning in phases around it.' },
+      { q: 'Does the builder’s "broom clean" count as post-construction cleaning?', a: 'No. Broom clean normally means the floors were swept and the debris was removed. Dust inside cabinets, vents, tracks and fixtures is still there.' },
+      { q: 'Does it include windows?', a: 'Interior glass, sills and tracks are part of the detail clean. Ask us about anything else on your windows when you request the quote.' },
+    ],
+    links: [
+      { href: '/services/post-construction-cleaning/', text: 'Post-construction cleaning in Chesapeake, VA' },
+      { href: '/service-areas/norfolk/post-construction-cleaning/', text: 'Post-construction cleaning in Norfolk, VA' },
+      { href: '/service-areas/suffolk/post-construction-cleaning/', text: 'New construction cleaning in Suffolk, VA' },
+    ],
+    cta: 'Is your project almost finished?',
+  },
+  {
+    slug: 'kitchen-bathroom-deep-cleaning-whats-included',
+    title: 'Kitchen & Bathroom Deep Cleaning: What Is Included',
+    description:
+      'What a kitchen and bathroom deep cleaning includes, task by task, what counts as an extra, and how to keep grease and soap scum from coming back.',
+    h1: 'Kitchen and Bathroom Deep Cleaning: What Is Included',
+    short: 'Every task in the two hardest rooms of the house, what is an extra, and how to make the result last.',
+    answer:
+      'A kitchen deep cleaning includes degreasing the stovetop and backsplash, hand-wiping cabinet fronts, and cleaning the microwave and the areas behind movable items. A bathroom deep cleaning adds soap scum and hard-water buildup, grout lines, shower doors and tracks, and the space behind the toilet.',
+    image: 'cms-slider-img5-20260220225930.jpg',
+    imageAlt: 'Gloved hand wiping a bathroom counter next to the sink',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'Kitchen deep cleaning checklist',
+        groups: [
+          { h3: 'Grease', items: ['Stovetop and backsplash degreased', 'Cabinet fronts wiped by hand, with extra attention around the handles', 'Microwave cleaned inside and out'] },
+          { h3: 'Places a regular visit does not reach', items: ['Behind and under items that can be moved', 'Baseboards, door frames and light switches', 'Window sills and interior tracks', 'Vents and ceiling fan'] },
+          { h3: 'Usually an extra: ask for it in your quote', items: ['Inside the oven', 'Inside the refrigerator'] },
+        ],
+      },
+      {
+        h2: 'Bathroom deep cleaning checklist',
+        groups: [
+          { h3: 'Buildup', items: ['Soap scum on tub, tile and glass', 'Hard-water marks on faucets and shower heads', 'Grout lines scrubbed', 'Shower doors and their tracks'] },
+          { h3: 'Details', items: ['Behind and around the base of the toilet', 'Behind the fixtures', 'Exhaust fan cover, switches and door handles', 'Baseboards and the back of the door'] },
+        ],
+      },
+      {
+        h2: 'What a deep cleaning can and cannot fix',
+        paragraphs: [
+          'It removes what is sitting on the surface: grease, soap, minerals and dust. It does not repair what has changed underneath. Etched glass, worn grout, cracked caulk and stains that have gone into the stone will look cleaner, but they need a repair, not more scrubbing.',
+          'If you see dark spots that return a few days after cleaning, look for the moisture behind them first: a leak, old caulk or a fan that does not pull air.',
+        ],
+      },
+      {
+        h2: 'How to keep the result longer',
+        groups: [
+          { h3: 'Small habits that do most of the work', items: ['Run the exhaust fan during the shower and for a while after it', 'Pull a squeegee over the glass and tile before you step out', 'Wipe the stovetop while it is still slightly warm, not days later', 'Leave the shower door or curtain open so it can dry'] },
+        ],
+        after:
+          'Hampton Roads summers are humid, so bathrooms here dry slowly. Air matters as much as product.',
+      },
+      {
+        h2: 'Only these two rooms, or the whole home?',
+        paragraphs: [
+          'Kitchens and bathrooms take most of the time in any deep cleaning. If the rest of your home is in good shape, tell us, and we will quote the scope you actually need.',
+          'For a first visit we usually suggest the whole home, and then a regular schedule. The full list is on our page for <a href="/services/deep-cleaning/">deep cleaning in Chesapeake</a>, and we also clean in <a href="/service-areas/virginia-beach/">Virginia Beach</a>, <a href="/service-areas/norfolk/">Norfolk</a>, Portsmouth and Suffolk.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'How often should a kitchen and bathroom be deep cleaned?', a: 'It depends on use. With regular cleaning in between, many homes only need it once or twice a year. Without it, buildup in the shower and around the stove shows much sooner.' },
+      { q: 'Is the inside of the oven included?', a: 'Not by default in a deep cleaning. It is an add-on, like the inside of the refrigerator. Mention it when you request your quote.' },
+      { q: 'What should I do before you arrive?', a: 'Clear the counters, the shower and the sink if you can. It leaves more of the visit for grout, grease and buildup.' },
+    ],
+    links: [
+      { href: '/services/deep-cleaning/', text: 'Deep cleaning services in Chesapeake, VA' },
+      { href: '/services/house-cleaning/', text: 'Regular house cleaning: what each visit covers' },
+      { href: '/service-areas/chesapeake/', text: 'All cleaning services in Chesapeake' },
+    ],
+    cta: 'Ready for a kitchen and bathroom reset?',
+  },
+  {
+    slug: 'office-cleaning-checklist',
+    title: 'Office Cleaning Checklist: Every Visit, Weekly, Monthly',
+    description:
+      'A practical office cleaning checklist by frequency: what to clean at every visit, weekly and monthly, what your team can do, and what to check after.',
+    h1: 'Office Cleaning Checklist: Every Visit, Weekly and Monthly',
+    short: 'Tasks by frequency, what your own team can handle between visits, and a two-minute check after each cleaning.',
+    answer:
+      'A good office cleaning checklist splits tasks by frequency: restrooms, kitchen, trash and high-touch points at every visit; floors and desks weekly; vents, baseboards and corners monthly. The more people who walk in, the more tasks move up to the first list.',
+    image: 'slider-img7.jpg',
+    imageAlt: 'Carpet tool leaving a clean stripe on an office carpet',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'At every visit',
+        groups: [
+          { h3: 'Restrooms and kitchen', items: ['Toilets, sinks and mirrors', 'Break room counters, sink and table', 'Trash and recycling emptied', 'Floors mopped'] },
+          { h3: 'High-touch points', items: ['Door handles and light switches', 'Reception counter', 'Shared equipment, such as the copier and the coffee maker', 'Handrails and elevator or entry buttons'] },
+        ],
+        after:
+          'The CDC advises cleaning high-touch surfaces regularly and other surfaces when they are visibly dirty, and says regular cleaning is enough in most situations. If you do need to disinfect, clean first, because dirt makes disinfectants work less well. See the <a href="https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-a-facility.html" rel="noopener" target="_blank">CDC guidance for facilities</a>.',
+      },
+      {
+        h2: 'Weekly',
+        groups: [
+          { h3: 'Work areas', items: ['Desks and workstations dusted', 'Carpets vacuumed, including under the desks', 'Hard floors vacuumed and mopped', 'Conference table, chairs and glass doors wiped'] },
+        ],
+      },
+      {
+        h2: 'Monthly',
+        groups: [
+          { h3: 'What builds up slowly', items: ['Baseboards, corners and door frames', 'Vents and the tops of cabinets', 'Window sills and blinds', 'Chair legs and the space behind equipment'] },
+        ],
+        after: 'In spring, move sills and entry mats to the weekly list. Pollen in Hampton Roads comes in with every open door.',
+      },
+      {
+        h2: 'What your team can do between visits',
+        groups: [
+          { h3: 'Five minutes at the end of the day', items: ['Clear papers from the desks that will be cleaned', 'Load or wash the dishes', 'Empty old food from the refrigerator every Friday', 'Report spills on carpet the same day, before they set'] },
+        ],
+        after: 'Decide who does each task. Most complaints about office cleaning come from jobs that each side thought belonged to the other.',
+      },
+      {
+        h2: 'A two-minute check after each cleaning',
+        groups: [
+          { h3: 'Look at these first', items: ['The base of the toilet and the corners of the restroom floor', 'The inside of the break room sink', 'The floor under two desks', 'The front door glass from outside, as a customer sees it'] },
+        ],
+        after:
+          'Our <a href="/services/commercial-cleaning/">commercial and office cleaning</a> covers work areas, restrooms and high-touch points, on a plan adapted to your space. In Norfolk, see <a href="/service-areas/norfolk/commercial-cleaning/">office cleaning in Norfolk</a>.',
+      },
+    ],
+    faqs: [
+      { q: 'How often should a small office be cleaned?', a: 'Weekly or bi-weekly works for many small offices. If customers use your restroom, or your team shares a kitchen every day, you will probably want more frequent visits.' },
+      { q: 'Should desks be cleared before the cleaning?', a: 'It helps. Cleaners normally avoid moving papers and personal items, so a covered desk gets cleaned around, not on.' },
+      { q: 'Can I give you my own checklist?', a: 'Yes. We build the plan around your priorities and high-traffic areas, and quote it based on your space.' },
+    ],
+    links: [
+      { href: '/services/commercial-cleaning/', text: 'Commercial and office cleaning in Chesapeake, VA' },
+      { href: '/service-areas/norfolk/commercial-cleaning/', text: 'Office cleaning in Norfolk, VA' },
+    ],
+    cta: 'Want this checklist done for you?',
+  },
+  {
+    slug: 'deep-cleaning-vs-move-in-cleaning',
+    title: 'Deep Cleaning vs. Move-In Cleaning: Which Do You Need?',
+    description:
+      'The difference between a deep cleaning and a move-in cleaning: what each one includes, side by side, and which to book for a new home, a lease or a remodel.',
+    h1: 'Deep Cleaning vs. Move-In Cleaning: Which One Do You Need?',
+    short: 'The real difference is whether the home is empty. What each one includes and which to book in five common cases.',
+    answer:
+      'Book a move-in cleaning when the home is empty, and a deep cleaning when you already live there. A move-in cleaning includes the inside of cabinets, closets, the refrigerator and the oven; a deep cleaning focuses on buildup, grout, baseboards and details around your furniture.',
+    image: 'project-img4.jpg',
+    imageAlt: 'Cleaner wiping a kitchen counter beside the sink',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'What each one includes',
+        groups: [
+          { h3: 'Only in a move-in cleaning', items: ['Inside cabinets and drawers', 'Inside the refrigerator and oven', 'Inside closets and shelves', 'Inside vanities and medicine cabinets'] },
+          { h3: 'The focus of a deep cleaning', items: ['Grease on the stovetop, backsplash and cabinet fronts', 'Soap scum, hard-water marks and grout', 'Ceiling fans and vents', 'Behind and under items that can be moved'] },
+          { h3: 'In both', items: ['Baseboards, doors and frames', 'Window sills and tracks', 'Light switches', 'Kitchen, bathrooms and floors'] },
+        ],
+        after: 'In a deep cleaning, the inside of the oven and refrigerator can be added. Ask for it in your quote.',
+      },
+      {
+        h2: 'Which one to book in five common cases',
+        groups: [
+          { h3: 'You just got the keys', items: ['Empty home, nothing delivered yet: move-in cleaning', 'You moved in last month and it never felt clean: deep cleaning'] },
+          { h3: 'You are staying where you are', items: ['It has been months since the last detailed cleaning: deep cleaning, then a regular schedule'] },
+          { h3: 'Something else happened first', items: ['The home was just built or remodeled: post-construction cleaning, because fine dust needs its own process', 'You are leaving a rental: move-out cleaning, with the same checklist as a move-in'] },
+        ],
+      },
+      {
+        h2: 'Why the empty home matters so much',
+        paragraphs: [
+          'Once your dishes are in the cabinets, cleaning inside them means taking everything out again. The same goes for closets and for the floor under the beds. If you can choose, clean first and unpack second, even if it is only one day of difference.',
+          'Families who arrive in Hampton Roads on military orders often get the keys and the moving truck in the same week. In that case, book the cleaning for the day you get the keys and ask the movers for the next one.',
+        ],
+      },
+      {
+        h2: 'Does the price change?',
+        paragraphs: [
+          'Yes, because the work is different. A move-in cleaning depends on the size of the home, how many appliances are cleaned inside and the condition the last person left. A deep cleaning depends more on buildup and on the number of bathrooms.',
+          'Read more on each service: <a href="/services/deep-cleaning/">deep cleaning</a> and <a href="/services/move-in-move-out-cleaning/">move-in and move-out cleaning</a>. If you chose the second one, here is <a href="/blog/how-to-prepare-apartment-for-move-in-cleaning/">how to prepare an apartment for a move-in cleaning</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Is a move-in cleaning the same as a move-out cleaning?', a: 'The checklist is the same: an empty home, inside and out. What changes is the goal. Move-out prepares the home for the walkthrough, and move-in prepares it for you.' },
+      { q: 'The landlord says the apartment was already cleaned. Do I still need one?', a: 'Check before you decide: open the oven, the refrigerator, two cabinets and the bathroom drawers. If those are clean, a regular cleaning may be enough.' },
+      { q: 'Can I book a deep cleaning in a home with furniture?', a: 'Yes. That is the usual case. We clean around large furniture and behind the items that can be moved.' },
+    ],
+    links: [
+      { href: '/services/deep-cleaning/', text: 'Deep cleaning services in Chesapeake, VA' },
+      { href: '/services/move-in-move-out-cleaning/', text: 'Move-out and move-in cleaning: full checklist' },
+      { href: '/service-areas/norfolk/move-in-move-out-cleaning/', text: 'Move-in and move-out cleaning in Norfolk, VA' },
+    ],
+    cta: 'Not sure which one fits your home?',
+  },
+  {
+    slug: 'how-to-prepare-apartment-for-move-in-cleaning',
+    title: 'How to Prepare an Apartment for a Move-In Cleaning',
+    description:
+      'How to prepare an apartment for a move-in cleaning: keys, power, parking, photos and timing with the movers, plus a simple plan for the days before.',
+    h1: 'How to Prepare an Apartment for a Move-In Cleaning',
+    short: 'Utilities, access, photos and movers: what to settle before cleaning day so the apartment is ready when your things arrive.',
+    answer:
+      'To prepare an apartment for a move-in cleaning, have the water and power on, keep it empty, take photos of its condition, and settle access and parking with the building. Schedule the cleaning after you get the keys and before the movers arrive.',
+    image: 'frame-floor.jpg',
+    imageAlt: 'Cleaner working on the wood floor of an empty room',
+    published: '2026-12-30',
+    sections: [
+      {
+        h2: 'The week before',
+        groups: [
+          { h3: 'Four calls that avoid most problems', items: ['Utilities: confirm the water and power will be on that day. Without them, nobody can vacuum, mop or see the corners', 'Building office: ask about parking, elevator hours and whether vendors must sign in', 'Movers: ask for a time after the cleaning, ideally the next day', 'Landlord: ask if painting or repairs are still pending, because they should come first'] },
+        ],
+      },
+      {
+        h2: 'The day you get the keys',
+        paragraphs: [
+          'Take photos before anything is cleaned or moved. Photograph each room, the inside of the appliances, the floors and any damage, with the date. They show how you received the apartment.',
+          'Virginia law sets the dates. The landlord has to give you a written report of existing damage within five days after you move in, and you have five days after receiving it to object in writing. Some landlords let you prepare the report yourself, so ask. The text is in <a href="https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1214/" rel="noopener" target="_blank">§ 55.1-1214 of the Code of Virginia</a>; this is a summary, not legal advice.',
+        ],
+      },
+      {
+        h2: 'What to leave ready, and what not to bring yet',
+        groups: [
+          { h3: 'Leave ready', items: ['A way in: key, code or someone at the door', 'Light bulbs that work, mainly in the bathroom and closets', 'The refrigerator plugged in and empty', 'A note with what worries you most, such as a smell or a stained tub'] },
+          { h3: 'Wait until after the cleaning', items: ['Boxes, even the ones that "fit in the closet"', 'Shelf liners and shower curtains', 'Rugs and mattresses', 'Food in the refrigerator'] },
+        ],
+      },
+      {
+        h2: 'Details that apartments in Hampton Roads share',
+        groups: [
+          { h3: 'Worth mentioning in your quote', items: ['Older buildings in Ghent: radiators, original floors and detailed trim that hold dust', 'Buildings downtown: parking garages and front desks, so allow time to get in', 'Apartments near the water in Ocean View or Virginia Beach: sand in sliding door tracks and on the balcony'] },
+        ],
+      },
+      {
+        h2: 'When the cleaning is done',
+        paragraphs: [
+          'Walk through with the lights on. Open the oven, the refrigerator, two cabinets and the closets. If something is not right, tell us within 24 hours and we will make it right, which is much easier before your furniture is in place.',
+          'We clean empty apartments across the area. See <a href="/service-areas/norfolk/move-in-move-out-cleaning/">move-in cleaning in Norfolk</a> or our <a href="/services/move-in-move-out-cleaning/">full move-in and move-out checklist</a>. Leaving another rental at the same time? Use the <a href="/blog/move-out-cleaning-checklist-virginia-renters/">move-out checklist for Virginia renters</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Do I need to be there during the cleaning?', a: 'Not necessarily. Tell us how to get in and how you would like the key or code handled, and leave a phone number for questions.' },
+      { q: 'Do I need to buy cleaning products?', a: 'No. We bring all supplies and equipment. If you prefer a specific product, leave it on the counter with a note.' },
+      { q: 'How far ahead should I book?', a: 'As soon as you have a date for the keys. The end of the month is the busiest time, because many leases start and end on the same days.' },
+    ],
+    links: [
+      { href: '/services/move-in-move-out-cleaning/', text: 'Move-out and move-in cleaning: full checklist' },
+      { href: '/service-areas/norfolk/move-in-move-out-cleaning/', text: 'Move-in and move-out cleaning in Norfolk, VA' },
+    ],
+    cta: 'Do you have a date for the keys?',
+  },
+  {
     slug: 'airbnb-turnover-cleaning-checklist-virginia-beach',
     title: 'Airbnb Turnover Cleaning Checklist for Virginia Beach Hosts',
     description:
@@ -228,5 +592,13 @@ export const posts: Post[] = [
 export const postHref = (slug: string) => `/blog/${slug}/`;
 /** Articles that support a given page (they link to it, so the page links back). */
 export const postsFor = (href: string) => posts.filter((p) => p.links.some((l) => l.href === href));
+/** Up to three articles to read next: shared service or city pages first. */
+export const relatedPosts = (p: Post, max = 3) => {
+  const shared = (x: Post) => x.links.filter((l) => p.links.some((k) => k.href === l.href)).length;
+  return posts
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, max);
+};
 export const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

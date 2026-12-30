@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import TickList from '../../components/TickList.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { posts, postHref, formatDate, type Post } from '../../data/posts';
+import { posts, postHref, relatedPosts, formatDate, type Post } from '../../data/posts';
 import { breadcrumbs, faqPage, orgId } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -34,7 +34,7 @@ const article = {
   publisher: { '@id': orgId(site) },
   inLanguage: 'en-US',
 };
-const others = posts.filter((x) => x.slug !== p.slug);
+const others = relatedPosts(p);
 const heroBg = await bgVars('frame-floor.jpg');
 ---
 <Base title={p.title} description={p.description} ogType="article" schema={[article, breadcrumbs(crumbs, site), faqPage(p.faqs)]}>

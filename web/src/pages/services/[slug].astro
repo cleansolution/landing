@@ -17,6 +17,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { services, serviceHref, type Service } from '../../data/services';
 import { business } from '../../config/site';
 import { combosForService, comboHref } from '../../data/combos';
+import { postsFor, postHref } from '../../data/posts';
 import { getArea } from '../../data/areas';
 import { breadcrumbs, faqPage, serviceSchema } from '../../lib/schema';
 
@@ -32,6 +33,7 @@ const crumbs = [
   { name: s.name, href: serviceHref(s.slug) },
 ];
 const local = combosForService(s.slug).map((c) => ({ c, name: getArea(c.city)?.name }));
+const guides = postsFor(serviceHref(s.slug));
 const related = services.filter((x) => x.slug !== s.slug).slice(0, 4);
 const recurring = s.slug === 'house-cleaning' || s.slug === 'commercial-cleaning';
 const heroBg = await bgVars(['frame-kitchen.jpg','frame-floor.jpg','frame-sofa.jpg'][services.indexOf(s) % 3]);
@@ -138,6 +140,12 @@ const heroBg = await bgVars(['frame-kitchen.jpg','frame-floor.jpg','frame-sofa.j
     <div class="wrap">
       <div class="section-head"><h2 id="rel-title">Other cleaning services</h2></div>
       <ServiceRows items={related} />
+      {guides.length > 0 && (
+        <div class="panel" style="margin-top:24px;background:#fff">
+          <h3>Guides about {s.name.toLowerCase()}</h3>
+          <ul class="list-check">{guides.map((p) => <li><Icon name="check" /><a href={postHref(p.slug)}>{p.h1}</a></li>)}</ul>
+        </div>
+      )}
     </div>
   </section>
 

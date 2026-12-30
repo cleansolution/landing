@@ -14,6 +14,8 @@ export interface Combo {
   h1: string;
   answer: string;
   intro: string[];
+  /** Local details that only apply to this service in this city. */
+  details?: { title: string; items: { title: string; text: string }[] };
   faqs: Faq[];
 }
 
@@ -56,6 +58,62 @@ export const combos: Combo[] = [
       { q: 'Do you clean apartments in Ghent and Downtown Norfolk?', a: 'Yes. We clean apartments, condos and houses across Norfolk, including Ghent, Larchmont, Colonial Place, Ocean View and Downtown.' },
       { q: 'Can you clean before my move-in?', a: 'Yes. A move-in cleaning before your furniture arrives is the easiest time to clean inside cabinets, closets and appliances.' },
       { q: 'Do you clean rentals for Norfolk landlords?', a: 'Yes. We clean units between tenants. Share access instructions and the date the unit needs to be ready.' },
+    ],
+  },
+  {
+    city: 'norfolk',
+    service: 'commercial-cleaning',
+    title: 'Office Cleaning in Norfolk, VA | Clean Solutions',
+    description:
+      'Office and commercial cleaning in Norfolk, VA: Downtown, Ghent, Wards Corner and Ocean View. Restrooms, desks, floors and high-touch points. Free quote.',
+    h1: 'Office & Commercial Cleaning in Norfolk, VA',
+    answer:
+      'Clean Solutions cleans offices, professional suites and small businesses in Norfolk, VA, on a weekly, bi-weekly or custom schedule. Every plan covers restrooms, work areas, high-touch points, floors and trash, and we bring all supplies and equipment.',
+    intro: [
+      'Norfolk offices are not all alike. Downtown you find suites in multi-story buildings with front desks and parking garages; in Ghent, practices and shops that work out of older buildings with wood floors and narrow stairs.',
+      'We ask about both things before we quote: what needs cleaning and how we get in. That way the plan fits your building, not only your square footage.',
+    ],
+    details: {
+      title: 'What changes from one Norfolk office to another',
+      items: [
+        { title: 'Downtown suites', text: 'Tell us about vendor sign-in, elevator access, parking and where trash goes. In a shared building, those details decide which hours work.' },
+        { title: 'Ghent storefronts and practices', text: 'Entry floors and front glass get the most use on streets with foot traffic. Older wood floors need less water than tile, so let us know what you have.' },
+        { title: 'Wards Corner and Ocean View', text: 'If your staff and your visitors share one restroom, say so in the request. We put it, and the entry, at the top of the list.' },
+      ],
+    },
+    faqs: [
+      { q: 'Which parts of Norfolk do you cover for office cleaning?', a: 'Downtown, Ghent, Larchmont, Colonial Place, Park Place, Wards Corner and Ocean View. If your office is somewhere else in Norfolk, call (757) 305-8237 to confirm the address.' },
+      { q: 'Can you clean our Norfolk office after hours?', a: 'Tell us the hours you prefer and how your building handles access after closing, and we will confirm availability with your quote.' },
+      { q: 'Do you clean medical or dental offices in Norfolk?', a: 'We clean the front desk, waiting room, break room and restrooms of dental and professional offices. Clinical areas and instruments follow their own rules and stay with your staff.' },
+      { q: 'What do you need to quote an office in Norfolk?', a: 'The address, approximate square footage, number of restrooms, type of floors and how often you would like us to come. Photos help if the space is hard to describe.' },
+    ],
+  },
+  {
+    city: 'norfolk',
+    service: 'post-construction-cleaning',
+    title: 'Post-Construction Cleaning in Norfolk, VA | Clean Solutions',
+    description:
+      'Post-construction and remodel cleaning in Norfolk, VA: Ghent, Larchmont, Colonial Place, Downtown. Plaster and drywall dust removed. Free quote.',
+    h1: 'Post-Construction & Remodel Cleaning in Norfolk, VA',
+    answer:
+      'Clean Solutions cleans homes and commercial spaces in Norfolk, VA after remodels, repairs and new construction. We remove plaster and drywall dust, stickers and residue in up to three phases, so the space is ready for the walkthrough or for your furniture.',
+    intro: [
+      'In Norfolk, much of this work happens in homes that already have a history. A new kitchen in Larchmont or a bathroom in Colonial Place leaves dust in the new room and also in the old trim, the radiators and the stairs next to it.',
+      'So we start by asking what was done, which rooms stayed open during the work and whether anyone is living there. The answer decides if you need one detail clean or several visits.',
+    ],
+    details: {
+      title: 'Before we clean a remodel in an older Norfolk home',
+      items: [
+        { title: 'Homes built before 1978', text: 'They may have lead paint. Federal rules require certified contractors and lead-safe practices when paid work disturbs that paint. Ask your contractor to finish that cleanup first and to show you the paperwork.' },
+        { title: 'Plaster, not only drywall', text: 'Opening an old plaster wall leaves heavier grit together with the fine dust. It has to be vacuumed before anything is wiped, so it does not scratch floors and new counters.' },
+        { title: 'Living there during the work', text: 'Close the doors and cover the vents of the rooms you use, and tell us which ones they are. Dust travels further than the project does.' },
+      ],
+    },
+    faqs: [
+      { q: 'Do you clean after small remodels in Norfolk?', a: 'Yes. A single bathroom or kitchen usually needs one detail clean. Tell us what was done and which other rooms got dusty.' },
+      { q: 'Do you work with contractors and landlords in Norfolk?', a: 'Yes. Send us the address, the size of the project and the date it has to be ready, and we will plan the phases around your final work.' },
+      { q: 'Do you remove lead paint or asbestos?', a: 'No. That work belongs to certified specialists. We come in after they have finished and the space is cleared for regular cleaning.' },
+      { q: 'Do you clean offices and shops after a build-out?', a: 'Yes. We clean commercial spaces in Norfolk before they open, and we can set up a regular schedule afterward.' },
     ],
   },
   {

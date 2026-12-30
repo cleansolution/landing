@@ -68,6 +68,22 @@ const heroBg = await bgVars(['frame-kitchen.jpg', 'frame-floor.jpg', 'frame-sofa
     </div>
   </section>
 
+  {c.details && (
+    <section class="section" style="padding-top:0" aria-labelledby="details-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="details-title">{c.details.title}</h2></div>
+        <div class="grid grid--3">
+          {c.details.items.map((d) => (
+            <div class="panel tip">
+              <h3><Icon name="bulb" />{d.title}</h3>
+              <p style="margin:0;color:var(--muted)">{d.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section section--tint" aria-labelledby="price-title">
     <div class="wrap two-col">
       <div>
