@@ -1,13 +1,15 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { bgVars, img } from '../../lib/images';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
+import PostTable from '../../components/PostTable.astro';
 import TickList from '../../components/TickList.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { posts, postHref, relatedPosts, formatDate, type Post } from '../../data/posts';
+import { business } from '../../config/site';
 import { breadcrumbs, faqPage, orgId } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -21,23 +23,24 @@ const crumbs = [
   { name: 'Blog', href: '/blog/' },
   { name: p.h1, href: postHref(p.slug) },
 ];
+const og = await getImage({ src: img(p.image), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
 const article = {
   '@type': 'BlogPosting',
   '@id': `${url}#article`,
   headline: p.h1,
   description: p.description,
   datePublished: p.published,
-  dateModified: p.published,
-  image: new URL(img(p.image).src, site).href,
+  dateModified: p.updated ?? p.published,
+  image: new URL(og.src, site).href,
   mainEntityOfPage: url,
   author: { '@id': orgId(site) },
   publisher: { '@id': orgId(site) },
   inLanguage: 'en-US',
 };
 const others = relatedPosts(p);
-const heroBg = await bgVars('frame-floor.jpg');
+const heroBg = await bgVars(p.image === 'frame-floor.jpg' ? 'frame-sofa.jpg' : 'frame-floor.jpg');
 ---
-<Base title={p.title} description={p.description} ogType="article" schema={[article, breadcrumbs(crumbs, site), faqPage(p.faqs)]}>
+<Base title={p.title} description={p.description} ogType="article" ogImage={og.src} ogImageAlt={p.imageAlt} schema={[article, breadcrumbs(crumbs, site), faqPage(p.faqs)]}>
   <article>
     <header class="page-hero page-hero--dark" style={heroBg}>
       <div class="wrap">
@@ -51,14 +54,43 @@ const heroBg = await bgVars('frame-floor.jpg');
     </header>
     <div class="section">
       <div class="wrap post">
-        <Image class="post__img" src={img(p.image)} alt={p.imageAlt} widths={[400, 640, 960]} sizes="(max-width: 860px) 92vw, 760px" loading="eager" />
-        {p.sections.map((s) => (
-          <section>
-            <h2>{s.h2}</h2>
-            {s.paragraphs?.map((t) => <p set:html={t} />)}
-            {s.groups?.map((g) => (<div class="post__group"><h3>{g.h3}</h3><TickList items={g.items} /></div>))}
-            {s.after && <p set:html={s.after} />}
-          </section>
+        <div class="post__top">
+          <Image class="post__img" src={img(p.image)} alt={p.imageAlt} widths={[400, 640, 960]} sizes="(max-width: 760px) 92vw, 460px" loading="eager" fetchpriority="high" />
+          <div class="post__sum">
+            <h2>In short</h2>
+            <TickList items={p.takeaways} />
+          </div>
+        </div>
+        {p.sections.map((s, i) => (
+          <Fragment>
+            <section>
+              <h2>{s.h2}</h2>
+              {s.paragraphs?.map((t) => <p set:html={t} />)}
+              {s.table && <PostTable table={s.table} />}
+              {s.steps && (
+                <ol class="post__steps">
+                  {s.steps.map((x) => (<li><h3>{x.title}</h3>{x.text && <p>{x.text}</p>}{x.items && <TickList items={x.items} />}</li>))}
+                </ol>
+              )}
+              {s.cards && (
+                <div class="post__cards">
+                  {s.cards.map((c) => (<div class="post__card">{c.big ? <span class="big">{c.big}</span> : <Icon name={c.icon!} class="inline-ico" />}<h3>{c.title}</h3><p>{c.text}</p></div>))}
+                </div>
+              )}
+              {s.groups && <div class="post__groups">{s.groups.map((g) => (<div class="post__group"><h3>{g.h3}</h3><TickList items={g.items} /></div>))}</div>}
+              {s.after && <p set:html={s.after} />}
+            </section>
+            {i === 1 && (
+              <aside class="post__cta" aria-label="Request a quote">
+                <p>{p.cta}</p>
+                <div>
+                  <a class="btn btn--primary" href="/contact/#quote">Get Your Quote <Icon name="arrow" /></a>
+                  <a href={business.phone.href} data-track="call_click">{business.phone.display}</a>
+                  <a href={p.links[0].href}>{p.links[0].text}</a>
+                </div>
+              </aside>
+            )}
+          </Fragment>
         ))}
         <section>
           <h2>Common questions</h2>

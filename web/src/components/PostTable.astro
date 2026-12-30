@@ -1,0 +1,17 @@
+---
+/** Comparison table for articles. Stacks into labelled rows on small screens. */
+import type { PostTable } from '../data/posts';
+const { table } = Astro.props as { table: PostTable };
+---
+<table class="freq post__table">
+  <caption>{table.caption}</caption>
+  <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>
+    {table.rows.map((r) => (
+      <tr>
+        <th scope="row">{r[0]}</th>
+        {r.slice(1).map((c, i) => <td data-label={table.head[i + 1]}>{c}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>

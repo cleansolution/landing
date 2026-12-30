@@ -28,7 +28,7 @@ const heroBg = await bgVars('frame-kitchen.jpg');
     <div class="wrap grid grid--2">
       {posts.map((p) => (
         <article class="post-card">
-          <Image src={img(p.image)} alt="" widths={[400, 640]} sizes="(max-width: 860px) 92vw, 560px" loading="lazy" />
+          <Image src={img(p.image)} alt={p.imageAlt} widths={[400, 640, 960]} sizes="(max-width: 860px) 92vw, 560px" loading="lazy" />
           <div class="post-card__body">
             <time datetime={p.published}>{formatDate(p.published)}</time>
             <h2><a href={postHref(p.slug)}>{p.h1}</a></h2>

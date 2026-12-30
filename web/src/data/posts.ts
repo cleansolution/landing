@@ -6,9 +6,21 @@
  */
 import type { Faq } from './services';
 
+export interface PostTable {
+  caption: string;
+  head: string[];
+  /** First cell of each row is the row header. */
+  rows: string[][];
+}
+
 export interface PostSection {
   h2: string;
   paragraphs?: string[];
+  table?: PostTable;
+  /** Numbered steps or timeline. */
+  steps?: { title: string; text?: string; items?: string[] }[];
+  /** Fact cards: an icon name, or a big figure (only with a linked source). */
+  cards?: { icon?: string; big?: string; title: string; text: string }[];
   groups?: { h3: string; items: string[] }[];
   after?: string;
 }
@@ -22,10 +34,14 @@ export interface Post {
   short: string;
   /** Direct answer in the first two sentences. */
   answer: string;
+  /** "In short" box next to the cover: 3 or 4 points. */
+  takeaways: string[];
   image: string;
   imageAlt: string;
   /** ISO date. Set to the real publishing day. */
   published: string;
+  /** ISO date of the last real content change, if any. */
+  updated?: string;
   sections: PostSection[];
   faqs: Faq[];
   links: { href: string; text: string }[];
@@ -42,16 +58,30 @@ export const posts: Post[] = [
     short: 'Why two offices of the same size get different quotes, and what to have ready before you ask for one.',
     answer:
       'Office cleaning cost in Chesapeake depends mainly on how often you book, how many restrooms and kitchens you have, and how much foot traffic the space gets. Square footage matters too, but a small office with a busy public restroom can take longer than a larger one with ten quiet desks.',
-    image: 'project-img2.jpg',
-    imageAlt: 'Cleaner vacuuming the carpet between desks in an office',
+    takeaways: [
+      'Frequency, restrooms and foot traffic move the price more than square footage alone.',
+      'More visits raise the monthly total but usually shorten each visit.',
+      'Compare quotes by task list, not only by the final number.',
+      'Five details are enough to get an exact price.',
+    ],
+    image: 'person-taking-care.jpg',
+    imageAlt: 'Cleaner with yellow gloves wiping a window next to a desk',
     published: '2026-12-30',
     sections: [
       {
         h2: 'The six things that move an office cleaning quote',
-        groups: [
-          { h3: 'About the space', items: ['Restrooms: how many, and whether the public uses them', 'Kitchens and break rooms, which need more work than a row of desks', 'Layout: private offices take longer than one open room of the same size', 'Floors: carpet is vacuumed, while hard floors are vacuumed and mopped'] },
-          { h3: 'About the schedule', items: ['Frequency: weekly, bi-weekly or a custom plan', 'Access: whether we clean during the day or need to agree on an after-hours visit'] },
-        ],
+        table: {
+          caption: 'What raises or lowers an office cleaning quote',
+          head: ['Factor', 'Takes more time', 'Takes less time'],
+          rows: [
+            ['Restrooms', 'Several, or open to the public', 'One, used only by staff'],
+            ['Kitchen or break room', 'Shared and used every day', 'None, or only a coffee station'],
+            ['Layout', 'Many private offices', 'One open room of the same size'],
+            ['Floors', 'Hard floors that need vacuuming and mopping', 'Carpet that only needs vacuuming'],
+            ['Frequency', 'Visits far apart, with more to catch up on', 'Weekly visits with little buildup'],
+            ['Access', 'After-hours entry that has to be arranged', 'Daytime access with someone at the desk'],
+          ],
+        },
       },
       {
         h2: 'Cost per visit and cost per month are different questions',
@@ -59,11 +89,22 @@ export const posts: Post[] = [
           'More frequent visits raise the monthly total, but each visit usually takes less time because less dirt has built up. Fewer visits lower the monthly total, and each one has more to catch up on.',
           'If you are comparing two frequencies, ask for both prices, per visit and per month. It is the only way to see what you gain or lose with each one.',
         ],
+        table: {
+          caption: 'How frequency changes the work',
+          head: ['Schedule', 'Work in each visit', 'Monthly total'],
+          rows: [
+            ['Weekly', 'Lighter, less buildup', 'Higher'],
+            ['Bi-weekly', 'More to catch up on', 'Lower'],
+            ['Custom', 'Depends on the tasks you choose', 'Depends on the number of visits'],
+          ],
+        },
       },
       {
         h2: 'Three Chesapeake offices, three different quotes',
-        groups: [
-          { h3: 'What takes the time in each one', items: ['A professional suite in Greenbrier: desks, a conference room and a shared kitchen, so dusting, floors and the break room lead the list', 'A storefront in Great Bridge: the entry and the front counter, where rain and pollen come in with every customer', 'A dental office in Western Branch: the waiting room, the front desk and the restrooms patients use all day'] },
+        cards: [
+          { icon: 'building', title: 'Professional suite in Greenbrier', text: 'Desks, a conference room and a shared kitchen: dusting, floors and the break room lead the list.' },
+          { icon: 'pin', title: 'Storefront in Great Bridge', text: 'The entry and the front counter, where rain and pollen come in with every customer.' },
+          { icon: 'users', title: 'Dental office in Western Branch', text: 'The waiting room, the front desk and the restrooms patients use all day.' },
         ],
         after: 'These are examples of how the work changes, not customer cases. Your quote is based on your own space.',
       },
@@ -104,16 +145,22 @@ export const posts: Post[] = [
     short: 'The three phases, what the contractor should finish first, and how to check the result before you move furniture in.',
     answer:
       'Post-construction cleaning includes removing leftover debris, taking fine dust off every surface, cleaning cabinets, windows and fixtures, and a final pass before the walkthrough. It is done in up to three phases: rough clean, detail clean and final touch-up.',
+    takeaways: [
+      'It is done in up to three phases: rough clean, detail clean and final touch-up.',
+      'Sanding and painting should be finished before cleaning day.',
+      'Fine dust keeps settling for hours, so the last pass is a separate step.',
+      'In homes built before 1978, ask your contractor about lead paint first.',
+    ],
     image: 'slider-img3.jpg',
     imageAlt: 'Kitchen with new cabinets and a ladder at the end of a renovation',
     published: '2026-12-30',
     sections: [
       {
         h2: 'What is included in each phase',
-        groups: [
-          { h3: 'Phase 1: rough clean', items: ['Debris and leftover materials removed', 'Floors swept and vacuumed', 'Large surfaces wiped so the trades can finish their work'] },
-          { h3: 'Phase 2: detail clean', items: ['Dust removed from vents, door frames and light fixtures', 'Windows, sills and tracks', 'Cabinets and drawers, inside and out', 'Stickers and residue removed from glass, appliances and fixtures'] },
-          { h3: 'Phase 3: final touch-up', items: ['Dust that settled after the detail clean', 'Floors mopped', 'Glass and fixtures polished for the walkthrough'] },
+        steps: [
+          { title: 'Rough clean', items: ['Debris and leftover materials removed', 'Floors swept and vacuumed', 'Large surfaces wiped so the trades can finish their work'] },
+          { title: 'Detail clean', items: ['Dust removed from vents, door frames and light fixtures', 'Windows, sills and tracks', 'Cabinets and drawers, inside and out', 'Stickers and residue removed from glass, appliances and fixtures'] },
+          { title: 'Final touch-up', items: ['Dust that settled after the detail clean', 'Floors mopped', 'Glass and fixtures polished for the walkthrough'] },
         ],
       },
       {
@@ -125,9 +172,19 @@ export const posts: Post[] = [
       },
       {
         h2: 'What should be finished before cleaning day',
-        groups: [
-          { h3: 'This part belongs to the contractor', items: ['Sanding, painting and caulking done and dry', 'Tools and unused materials out of the rooms', 'Water and power working', 'Paint, solvents and other hazardous waste taken away'] },
-        ],
+        table: {
+          caption: 'Who does what',
+          head: ['Task', 'Contractor, before', 'Cleaning team, after'],
+          rows: [
+            ['Sanding, painting and caulking', 'Done and dry', 'Not included'],
+            ['Tools and unused materials', 'Out of the rooms', 'Not included'],
+            ['Paint, solvents and hazardous waste', 'Taken away', 'Not included'],
+            ['Lead-safe cleanup in older homes', 'Certified contractor', 'Not included'],
+            ['Leftover debris and floors', 'Not needed', 'Phase 1'],
+            ['Dust in cabinets, vents and tracks', 'Not needed', 'Phase 2'],
+            ['Final polish for the walkthrough', 'Not needed', 'Phase 3'],
+          ],
+        },
         after:
           'If your home was built before 1978, ask about lead paint as well. The EPA requires anyone paid to disturb painted surfaces in those homes to be certified and to use lead-safe practices; you can read it on the <a href="https://www.epa.gov/lead/lead-renovation-repair-and-painting-program" rel="noopener" target="_blank">EPA page about the renovation rule</a>. That cleanup is part of the contractor’s job and comes before a regular post-construction cleaning.',
       },
@@ -137,6 +194,15 @@ export const posts: Post[] = [
           'A bathroom or kitchen remodel often needs only the detail clean. A new build, or a renovation that touched several rooms, usually benefits from all three phases, because different trades keep working in between.',
           'In Suffolk, where many homes are new, the work is mostly dust and stickers in an empty house. In Norfolk, a remodel often happens in an older home with people living in it, so keeping dust out of the other rooms matters just as much. See how we work in each city: <a href="/service-areas/norfolk/post-construction-cleaning/">post-construction cleaning in Norfolk</a> and <a href="/service-areas/suffolk/post-construction-cleaning/">new construction cleaning in Suffolk</a>.',
         ],
+        table: {
+          caption: 'Which phases each project usually needs',
+          head: ['Project', 'Usual scope'],
+          rows: [
+            ['Bathroom or kitchen remodel', 'Often only the detail clean'],
+            ['Renovation of several rooms', 'Detail clean and final touch-up, sometimes all three'],
+            ['New build', 'All three phases'],
+          ],
+        },
       },
       {
         h2: 'How to check the result in five minutes',
@@ -166,17 +232,31 @@ export const posts: Post[] = [
     short: 'Every task in the two hardest rooms of the house, what is an extra, and how to make the result last.',
     answer:
       'A kitchen deep cleaning includes degreasing the stovetop and backsplash, hand-wiping cabinet fronts, and cleaning the microwave and the areas behind movable items. A bathroom deep cleaning adds soap scum and hard-water buildup, grout lines, shower doors and tracks, and the space behind the toilet.',
-    image: 'cms-slider-img5-20260220225930.jpg',
-    imageAlt: 'Gloved hand wiping a bathroom counter next to the sink',
+    takeaways: [
+      'Kitchen: grease on the stovetop, backsplash and cabinet fronts, and the microwave inside and out.',
+      'Bathroom: soap scum, hard-water marks, grout, shower tracks and behind the toilet.',
+      'The inside of the oven and refrigerator are add-ons.',
+      'Worn grout, etched glass and cracked caulk need a repair, not more scrubbing.',
+    ],
+    image: 'frame-kitchen.jpg',
+    imageAlt: 'Kitchen with clean white counters, a sink and a microwave',
     published: '2026-12-30',
     sections: [
       {
         h2: 'Kitchen deep cleaning checklist',
-        groups: [
-          { h3: 'Grease', items: ['Stovetop and backsplash degreased', 'Cabinet fronts wiped by hand, with extra attention around the handles', 'Microwave cleaned inside and out'] },
-          { h3: 'Places a regular visit does not reach', items: ['Behind and under items that can be moved', 'Baseboards, door frames and light switches', 'Window sills and interior tracks', 'Vents and ceiling fan'] },
-          { h3: 'Usually an extra: ask for it in your quote', items: ['Inside the oven', 'Inside the refrigerator'] },
-        ],
+        table: {
+          caption: 'Kitchen: regular visit and deep cleaning',
+          head: ['Task', 'Regular cleaning', 'Deep cleaning'],
+          rows: [
+            ['Counters, sink and floors', 'Yes', 'Yes'],
+            ['Outside of appliances and cabinets', 'Wiped', 'Cabinet fronts hand-wiped'],
+            ['Backsplash', 'Wiped', 'Degreased, with the stovetop'],
+            ['Microwave', 'Outside', 'Inside and out'],
+            ['Behind and under movable items', 'No', 'Yes'],
+            ['Baseboards, door frames and vents', 'No', 'Yes'],
+            ['Inside the oven or refrigerator', 'No', 'Add-on'],
+          ],
+        },
       },
       {
         h2: 'Bathroom deep cleaning checklist',
@@ -191,6 +271,18 @@ export const posts: Post[] = [
           'It removes what is sitting on the surface: grease, soap, minerals and dust. It does not repair what has changed underneath. Etched glass, worn grout, cracked caulk and stains that have gone into the stone will look cleaner, but they need a repair, not more scrubbing.',
           'If you see dark spots that return a few days after cleaning, look for the moisture behind them first: a leak, old caulk or a fan that does not pull air.',
         ],
+        table: {
+          caption: 'Dirt or damage?',
+          head: ['What you see', 'What it needs'],
+          rows: [
+            ['Grease film on cabinets', 'Deep cleaning'],
+            ['Soap scum on glass and tile', 'Deep cleaning'],
+            ['Mineral marks on faucets', 'Deep cleaning'],
+            ['Glass that stays cloudy after cleaning', 'Repair or replacement: it may be etched'],
+            ['Grout that crumbles or caulk that cracks', 'Repair'],
+            ['Dark spots that come back in days', 'Find the moisture first'],
+          ],
+        },
       },
       {
         h2: 'How to keep the result longer',
@@ -209,7 +301,7 @@ export const posts: Post[] = [
       },
     ],
     faqs: [
-      { q: 'How often should a kitchen and bathroom be deep cleaned?', a: 'It depends on use. With regular cleaning in between, many homes only need it once or twice a year. Without it, buildup in the shower and around the stove shows much sooner.' },
+      { q: 'How often should a kitchen and bathroom be deep cleaned?', a: 'It depends on use. With regular cleaning in between, the result lasts much longer. Without it, buildup in the shower and around the stove shows much sooner.' },
       { q: 'Is the inside of the oven included?', a: 'Not by default in a deep cleaning. It is an add-on, like the inside of the refrigerator. Mention it when you request your quote.' },
       { q: 'What should I do before you arrive?', a: 'Clear the counters, the shower and the sink if you can. It leaves more of the visit for grout, grease and buildup.' },
     ],
@@ -229,10 +321,30 @@ export const posts: Post[] = [
     short: 'Tasks by frequency, what your own team can handle between visits, and a two-minute check after each cleaning.',
     answer:
       'A good office cleaning checklist splits tasks by frequency: restrooms, kitchen, trash and high-touch points at every visit; floors and desks weekly; vents, baseboards and corners monthly. The more people who walk in, the more tasks move up to the first list.',
-    image: 'slider-img7.jpg',
-    imageAlt: 'Carpet tool leaving a clean stripe on an office carpet',
+    takeaways: [
+      'Every visit: restrooms, kitchen, trash and high-touch points.',
+      'Weekly: desks, floors and glass. Monthly: vents, baseboards and corners.',
+      'Clean before you disinfect: dirt makes disinfectants work less well.',
+      'Agree in writing who does each task.',
+    ],
+    image: 'frame-glass.jpg',
+    imageAlt: 'Hand in a yellow glove wiping a glass door with a blue cloth',
     published: '2026-12-30',
     sections: [
+      {
+        h2: 'The checklist at a glance',
+        table: {
+          caption: 'Office tasks by frequency',
+          head: ['Area', 'Every visit', 'Weekly', 'Monthly'],
+          rows: [
+            ['Restrooms', 'Toilets, sinks, mirrors, floor', 'Partitions and doors', 'Vents and corners'],
+            ['Kitchen', 'Counters, sink, table, trash', 'Outside of appliances', 'Behind movable items'],
+            ['Desks', 'Trash emptied', 'Dusted', 'Chair legs and cable areas'],
+            ['Entry', 'Handles, counter, glass marks', 'Glass doors', 'Sills and door frames'],
+            ['Floors', 'Restroom and kitchen mopped', 'All floors vacuumed or mopped', 'Edges and baseboards'],
+          ],
+        },
+      },
       {
         h2: 'At every visit',
         groups: [
@@ -257,15 +369,20 @@ export const posts: Post[] = [
       },
       {
         h2: 'What your team can do between visits',
-        groups: [
-          { h3: 'Five minutes at the end of the day', items: ['Clear papers from the desks that will be cleaned', 'Load or wash the dishes', 'Empty old food from the refrigerator every Friday', 'Report spills on carpet the same day, before they set'] },
+        cards: [
+          { icon: 'clock', title: 'End of the day', text: 'Clear papers from the desks that will be cleaned, and load or wash the dishes.' },
+          { icon: 'calendar', title: 'Every Friday', text: 'Empty old food from the refrigerator.' },
+          { icon: 'spray', title: 'Same day', text: 'Report spills on carpet before they set.' },
         ],
         after: 'Decide who does each task. Most complaints about office cleaning come from jobs that each side thought belonged to the other.',
       },
       {
         h2: 'A two-minute check after each cleaning',
-        groups: [
-          { h3: 'Look at these first', items: ['The base of the toilet and the corners of the restroom floor', 'The inside of the break room sink', 'The floor under two desks', 'The front door glass from outside, as a customer sees it'] },
+        steps: [
+          { title: 'Restroom', text: 'Look at the base of the toilet and the corners of the floor.' },
+          { title: 'Break room', text: 'Run a finger inside the sink.' },
+          { title: 'Desks', text: 'Check the floor under two of them.' },
+          { title: 'Front door', text: 'Look at the glass from outside, as a customer sees it.' },
         ],
         after:
           'Our <a href="/services/commercial-cleaning/">commercial and office cleaning</a> covers work areas, restrooms and high-touch points, on a plan adapted to your space. In Norfolk, see <a href="/service-areas/norfolk/commercial-cleaning/">office cleaning in Norfolk</a>.',
@@ -291,26 +408,47 @@ export const posts: Post[] = [
     short: 'The real difference is whether the home is empty. What each one includes and which to book in five common cases.',
     answer:
       'Book a move-in cleaning when the home is empty, and a deep cleaning when you already live there. A move-in cleaning includes the inside of cabinets, closets, the refrigerator and the oven; a deep cleaning focuses on buildup, grout, baseboards and details around your furniture.',
-    image: 'project-img4.jpg',
-    imageAlt: 'Cleaner wiping a kitchen counter beside the sink',
+    takeaways: [
+      'Empty home: move-in cleaning. Furnished home: deep cleaning.',
+      'Only the move-in cleaning includes inside cabinets, closets, refrigerator and oven.',
+      'The deep cleaning goes after buildup: grease, soap scum and grout.',
+      'Just built or remodeled? You need a post-construction cleaning first.',
+    ],
+    image: 'frame-oven.jpg',
+    imageAlt: 'Cleaner with gloves wiping the inside of an oven door',
     published: '2026-12-30',
     sections: [
       {
         h2: 'What each one includes',
-        groups: [
-          { h3: 'Only in a move-in cleaning', items: ['Inside cabinets and drawers', 'Inside the refrigerator and oven', 'Inside closets and shelves', 'Inside vanities and medicine cabinets'] },
-          { h3: 'The focus of a deep cleaning', items: ['Grease on the stovetop, backsplash and cabinet fronts', 'Soap scum, hard-water marks and grout', 'Ceiling fans and vents', 'Behind and under items that can be moved'] },
-          { h3: 'In both', items: ['Baseboards, doors and frames', 'Window sills and tracks', 'Light switches', 'Kitchen, bathrooms and floors'] },
-        ],
+        table: {
+          caption: 'Deep cleaning and move-in cleaning, side by side',
+          head: ['Task', 'Deep cleaning', 'Move-in cleaning'],
+          rows: [
+            ['Best moment', 'While you live there', 'Empty home'],
+            ['Inside cabinets and drawers', 'No', 'Yes'],
+            ['Inside closets and shelves', 'No', 'Yes'],
+            ['Inside refrigerator and oven', 'Add-on', 'Yes'],
+            ['Grease, soap scum and grout', 'Main focus', 'Kitchen and bathrooms cleaned'],
+            ['Baseboards, doors and frames', 'Yes', 'Yes'],
+            ['Window sills and tracks', 'Yes', 'Yes'],
+            ['Ceiling fans and vents', 'Yes', 'Ask in your quote'],
+          ],
+        },
         after: 'In a deep cleaning, the inside of the oven and refrigerator can be added. Ask for it in your quote.',
       },
       {
         h2: 'Which one to book in five common cases',
-        groups: [
-          { h3: 'You just got the keys', items: ['Empty home, nothing delivered yet: move-in cleaning', 'You moved in last month and it never felt clean: deep cleaning'] },
-          { h3: 'You are staying where you are', items: ['It has been months since the last detailed cleaning: deep cleaning, then a regular schedule'] },
-          { h3: 'Something else happened first', items: ['The home was just built or remodeled: post-construction cleaning, because fine dust needs its own process', 'You are leaving a rental: move-out cleaning, with the same checklist as a move-in'] },
-        ],
+        table: {
+          caption: 'Find your case',
+          head: ['Your situation', 'Book this'],
+          rows: [
+            ['You have the keys and nothing has been delivered', 'Move-in cleaning'],
+            ['You moved in last month and it never felt clean', 'Deep cleaning'],
+            ['It has been months since the last detailed cleaning', 'Deep cleaning, then a regular schedule'],
+            ['The home was just built or remodeled', 'Post-construction cleaning'],
+            ['You are leaving a rental', 'Move-out cleaning, same checklist as a move-in'],
+          ],
+        },
       },
       {
         h2: 'Why the empty home matters so much',
@@ -348,14 +486,23 @@ export const posts: Post[] = [
     short: 'Utilities, access, photos and movers: what to settle before cleaning day so the apartment is ready when your things arrive.',
     answer:
       'To prepare an apartment for a move-in cleaning, have the water and power on, keep it empty, take photos of its condition, and settle access and parking with the building. Schedule the cleaning after you get the keys and before the movers arrive.',
+    takeaways: [
+      'Water and power must be on.',
+      'Order: keys, photos, cleaning, movers.',
+      'Settle parking, elevator and access with the building first.',
+      'In Virginia, you have five days to object in writing to the move-in report.',
+    ],
     image: 'frame-floor.jpg',
-    imageAlt: 'Cleaner working on the wood floor of an empty room',
+    imageAlt: 'Cleaner mopping the wood floor of an empty room',
     published: '2026-12-30',
     sections: [
       {
-        h2: 'The week before',
-        groups: [
-          { h3: 'Four calls that avoid most problems', items: ['Utilities: confirm the water and power will be on that day. Without them, nobody can vacuum, mop or see the corners', 'Building office: ask about parking, elevator hours and whether vendors must sign in', 'Movers: ask for a time after the cleaning, ideally the next day', 'Landlord: ask if painting or repairs are still pending, because they should come first'] },
+        h2: 'Your timeline, from keys to movers',
+        steps: [
+          { title: 'The week before', text: 'Confirm utilities, ask the building about parking, elevator hours and vendor sign-in, and ask the landlord if painting or repairs are pending.' },
+          { title: 'The day you get the keys', text: 'Take dated photos of every room before anything is cleaned or moved.' },
+          { title: 'Cleaning day', text: 'Leave the apartment empty, with the lights working and a way in.' },
+          { title: 'The next day', text: 'Movers, shelf liners, rugs and food can come in now.' },
         ],
       },
       {
@@ -367,15 +514,24 @@ export const posts: Post[] = [
       },
       {
         h2: 'What to leave ready, and what not to bring yet',
-        groups: [
-          { h3: 'Leave ready', items: ['A way in: key, code or someone at the door', 'Light bulbs that work, mainly in the bathroom and closets', 'The refrigerator plugged in and empty', 'A note with what worries you most, such as a smell or a stained tub'] },
-          { h3: 'Wait until after the cleaning', items: ['Boxes, even the ones that "fit in the closet"', 'Shelf liners and shower curtains', 'Rugs and mattresses', 'Food in the refrigerator'] },
-        ],
+        table: {
+          caption: 'Before and after the cleaning',
+          head: ['Item', 'Before', 'After'],
+          rows: [
+            ['Key, code or someone at the door', 'Ready', 'No longer needed'],
+            ['Working light bulbs', 'Ready', 'Keep them on for your walkthrough'],
+            ['Refrigerator', 'Plugged in and empty', 'Food can go in'],
+            ['Boxes', 'Outside the apartment', 'Bring them in'],
+            ['Shelf liners, shower curtain and rugs', 'Wait', 'Put them in place'],
+          ],
+        },
       },
       {
         h2: 'Details that apartments in Hampton Roads share',
-        groups: [
-          { h3: 'Worth mentioning in your quote', items: ['Older buildings in Ghent: radiators, original floors and detailed trim that hold dust', 'Buildings downtown: parking garages and front desks, so allow time to get in', 'Apartments near the water in Ocean View or Virginia Beach: sand in sliding door tracks and on the balcony'] },
+        cards: [
+          { icon: 'home', title: 'Older buildings in Ghent', text: 'Radiators, original floors and detailed trim that hold dust.' },
+          { icon: 'building', title: 'Buildings downtown', text: 'Parking garages and front desks, so allow time to get in.' },
+          { icon: 'pin', title: 'Near the water', text: 'In Ocean View or Virginia Beach, sand in sliding door tracks and on the balcony.' },
         ],
       },
       {
@@ -406,15 +562,29 @@ export const posts: Post[] = [
     short: 'Room by room: where sand hides, what to check in linens and bathrooms, and how to plan a tight Saturday window.',
     answer:
       'A good turnover in a Virginia Beach rental follows the same order every time: strip the beds, start the laundry, clean bathrooms and kitchen, remove sand from entry to bedrooms, then stage and photograph. Near the beach, sand and damp towels need their own step, because a normal vacuum pass leaves both behind.',
-    image: 'cms-slider-img2-20260220230257.jpg',
-    imageAlt: 'Host handing over the keys to a rental home',
+    takeaways: [
+      'Start the laundry first: it usually decides how long the turnover takes.',
+      'Remove sand before you mop, from the entry to the bedrooms.',
+      'Keep a second set of linens for every bed.',
+      'Plan a deep cleaning before and after the season.',
+    ],
+    image: 'frame-aerial.jpg',
+    imageAlt: 'Aerial view of a waterway, beachfront buildings and a US flag',
     published: '2026-12-29',
+    updated: '2026-12-30',
     sections: [
       {
         h2: 'Start with the clock: check-out, laundry, check-in',
         paragraphs: [
           'Write down the real window between check-out and check-in before you plan anything else. Laundry usually decides how long a turnover takes, so it goes first. A second set of sheets and towels for each bed means the cleaning does not have to wait for the dryer.',
           'In summer, many beach rentals change guests on Saturday. If you host near the Oceanfront or in Sandbridge, share your booking calendar with your cleaner as early as you can, because everyone needs the same few hours.',
+        ],
+        steps: [
+          { title: 'Strip and wash', text: 'Beds and towels first, so the laundry runs while you clean.' },
+          { title: 'Bathrooms and kitchen', text: 'Rinse sand before using any cleaner, then clean and dry.' },
+          { title: 'Sand and floors', text: 'Vacuum from the entry to the bedrooms, then mop.' },
+          { title: 'Beds and staging', text: 'Fresh linens, supplies restocked, rooms set like your photos.' },
+          { title: 'Final walk', text: 'Barefoot or in clean socks. Take photos before you lock up.' },
         ],
       },
       {
@@ -429,8 +599,10 @@ export const posts: Post[] = [
       },
       {
         h2: 'Three things guests notice first near the beach',
-        groups: [
-          { h3: 'Check these before you leave', items: ['Sand under bare feet, especially next to the bed and in the shower', 'A damp smell from towels, rugs or a closed-up room', 'Hair in the bathroom or on clean bedding'] },
+        cards: [
+          { icon: 'home', title: 'Sand under bare feet', text: 'Next to the bed and in the shower.' },
+          { icon: 'spray', title: 'A damp smell', text: 'From towels, rugs or a closed-up room.' },
+          { icon: 'users', title: 'Hair', text: 'In the bathroom or on clean bedding.' },
         ],
         after: 'Walk the home barefoot or in clean socks at the end. It is the fastest way to find the sand the vacuum missed.',
       },
@@ -447,6 +619,16 @@ export const posts: Post[] = [
         paragraphs: [
           'A turnover resets the home; it does not remove buildup. Plan a <a href="/services/deep-cleaning/">deep cleaning</a> before the season starts and another when it ends, to take care of grout, vents, baseboards and the tracks where sand and humidity settle.',
         ],
+        table: {
+          caption: 'Turnover or deep cleaning?',
+          head: ['Task', 'Every turnover', 'Before and after the season'],
+          rows: [
+            ['Beds, towels and trash', 'Yes', 'Yes'],
+            ['Kitchen and bathrooms', 'Cleaned', 'Buildup and grout'],
+            ['Floors', 'Vacuumed and mopped', 'Baseboards and door tracks'],
+            ['Vents and fans', 'Quick check', 'Dusted'],
+          ],
+        },
       },
     ],
     faqs: [
@@ -470,15 +652,23 @@ export const posts: Post[] = [
     short: 'What to clean before the walkthrough, in what order, and the Virginia deposit dates every renter should know.',
     answer:
       'Clean the home after your furniture is out and before you return the keys, working from the top down: cabinets and appliances first, floors last. In Virginia, your landlord has 45 days to send you an itemized statement and any deposit due, and you have the right to be present at the move-out inspection if you ask in writing.',
+    takeaways: [
+      'Clean after the furniture is out and before you return the keys.',
+      'Work from the top down, floors last.',
+      'Ask in writing to be at the move-out inspection.',
+      'In Virginia, the landlord has 45 days to send the deposit statement.',
+    ],
     image: 'cms-slider-img1-20260220230141.jpg',
     imageAlt: 'Moving boxes in an empty living room',
     published: '2026-12-29',
+    updated: '2026-12-30',
     sections: [
       {
         h2: 'Your timeline before you return the keys',
-        groups: [
-          { h3: 'Two weeks before', items: ['Read the cleaning section of your lease: some ask for specific things, such as carpet cleaning', 'Tell your landlord in writing that you want to be at the move-out inspection', 'Book movers and cleaning. End-of-month dates fill first in Norfolk and across Hampton Roads'] },
-          { h3: 'The last days', items: ['Take everything out, including closets, storage and the balcony', 'Clean the empty home, or have it cleaned', 'Take dated photos of every room, inside the oven and inside the refrigerator', 'Give your landlord your new address in writing so the deposit can reach you'] },
+        steps: [
+          { title: 'Two weeks before', items: ['Read the cleaning section of your lease: some ask for specific things, such as carpet cleaning', 'Tell your landlord in writing that you want to be at the move-out inspection', 'Book movers and cleaning: end-of-month dates fill first'] },
+          { title: 'The last days', items: ['Take everything out, including closets, storage and the balcony', 'Clean the empty home, or have it cleaned'] },
+          { title: 'Before you hand over the keys', items: ['Take dated photos of every room, inside the oven and inside the refrigerator', 'Give your landlord your new address in writing'] },
         ],
       },
       {
@@ -495,8 +685,11 @@ export const posts: Post[] = [
         paragraphs: [
           'The Virginia Residential Landlord and Tenant Act sets the main dates. This is a plain-language summary, not legal advice; you can read the full text in <a href="https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/" rel="noopener" target="_blank">§ 55.1-1226 of the Code of Virginia</a>.',
         ],
-        groups: [
-          { h3: 'The points renters ask about', items: ['45 days: the landlord has to send an itemized written notice of deductions, with any money due, within 45 days after the tenancy ends or you move out, whichever is later', 'Wear and tear: deductions for damage are calculated less reasonable wear and tear', 'Inspection: if you ask in writing to be present, the landlord has to tell you the date and time, and the inspection has to happen within 72 hours after you hand over the home', 'Forwarding address: without one, the landlord can keep holding the deposit in escrow'] },
+        cards: [
+          { big: '45 days', title: 'Itemized statement', text: 'The time the landlord has to send the written deductions and any money due, after the tenancy ends or you move out, whichever is later.' },
+          { big: '72 hours', title: 'Inspection', text: 'If you asked in writing to be present, it has to happen within this time after you hand over the home, and the landlord has to tell you the date and time.' },
+          { icon: 'shield', title: 'Wear and tear', text: 'Deductions for damage are calculated less reasonable wear and tear.' },
+          { icon: 'mail', title: 'Forwarding address', text: 'Without one, the landlord can keep holding the deposit in escrow.' },
         ],
         after: 'Your lease may add its own cleaning requirements, so check it before you decide what to do yourself.',
       },
@@ -506,6 +699,16 @@ export const posts: Post[] = [
           'Doing it yourself works if you have a full day after the furniture is out. Booking makes sense when the lease ends the same day you move, when you are leaving on PCS orders, or when the oven, refrigerator and bathrooms need detailed work.',
           'Our <a href="/service-areas/norfolk/move-in-move-out-cleaning/">move-in and move-out cleaning in Norfolk</a> includes inside cabinets, refrigerator, oven and closets. The deposit decision always belongs to your landlord, but if something we cleaned is not right, tell us within 24 hours and we will make it right.',
         ],
+        table: {
+          caption: 'Which option fits you',
+          head: ['Your situation', 'Option that fits'],
+          rows: [
+            ['A full free day after the furniture is out', 'Do it yourself with this checklist'],
+            ['The lease ends the same day you move', 'Book it'],
+            ['Leaving on PCS orders', 'Book it'],
+            ['Oven, refrigerator or bathrooms need detailed work', 'Book it, or start several days early'],
+          ],
+        },
       },
     ],
     faqs: [
@@ -529,25 +732,47 @@ export const posts: Post[] = [
     short: 'What moves a quote up or down, how to compare two quotes, and what to send to get an exact price.',
     answer:
       'The cost of a house cleaning in Chesapeake depends mainly on the size of the home, its current condition, the type of cleaning and how often you book. Recurring visits cost less per visit than a one-time cleaning, because the home never has time to build up grime.',
-    image: 'bright-kitchen.jpg',
-    imageAlt: 'Bright, clean kitchen',
+    takeaways: [
+      'Size, condition, type of cleaning and frequency decide the price.',
+      'Bathrooms weigh more than bedrooms.',
+      'Recurring visits cost less per visit than one-time cleanings.',
+      'Compare quotes by checklist, not only by total.',
+    ],
+    image: 'frame-sofa.jpg',
+    imageAlt: 'Bright living room with a white sofa and cushions',
     published: '2026-12-29',
+    updated: '2026-12-30',
     sections: [
       {
         h2: 'What makes the price go up or down',
-        groups: [
-          { h3: 'It usually costs more when', items: ['The home has more bedrooms and, above all, more bathrooms', 'It has been a long time since the last detailed cleaning', 'There is heavy buildup in the kitchen, showers or grout', 'Pets leave hair on floors, stairs and furniture', 'You add extras, such as inside the oven, inside the refrigerator or interior windows'] },
-          { h3: 'It usually costs less when', items: ['You book weekly, bi-weekly or monthly instead of once', 'Counters and floors are picked up before we arrive', 'You tell us which rooms to skip'] },
-        ],
+        table: {
+          caption: 'What moves a house cleaning quote',
+          head: ['Factor', 'Goes up', 'Goes down'],
+          rows: [
+            ['Size', 'More bathrooms and bedrooms', 'Rooms you ask us to skip'],
+            ['Condition', 'A long time since the last detailed cleaning', 'A home already in good shape'],
+            ['Frequency', 'One-time visit', 'Weekly, bi-weekly or monthly'],
+            ['Pets', 'Hair on floors, stairs and furniture', 'No pets, or little shedding'],
+            ['Extras', 'Inside the oven or refrigerator, interior windows', 'Standard checklist only'],
+            ['Preparation', 'Counters and floors covered', 'Picked up before we arrive'],
+          ],
+        },
       },
       {
         h2: 'The type of cleaning matters as much as the size',
         paragraphs: [
           'Two homes with the same square footage can get very different quotes if they need different work.',
         ],
-        groups: [
-          { h3: 'From less to more detail', items: ['Regular house cleaning keeps up a home that is already in good shape', 'Deep cleaning adds baseboards, door frames, vents, grout and buildup, so it takes longer', 'Move-out cleaning covers the empty home, including inside cabinets, closets, the refrigerator and the oven', 'Post-construction cleaning removes fine dust in phases'] },
-        ],
+        table: {
+          caption: 'Four types of cleaning, from less to more detail',
+          head: ['Type', 'What it covers', 'Best for'],
+          rows: [
+            ['Regular', 'Kitchen, bathrooms, dusting and floors', 'A home already in good shape'],
+            ['Deep', 'Adds baseboards, frames, vents, grout and buildup', 'A first visit or a reset'],
+            ['Move-out', 'Empty home, inside cabinets, closets, refrigerator and oven', 'Leases, sales and new tenants'],
+            ['Post-construction', 'Fine dust, removed in phases', 'Remodels and new builds'],
+          ],
+        },
         after:
           'If your home has gone a while without a professional cleaning, the first visit is usually a <a href="/services/deep-cleaning/">deep cleaning</a>, followed by a regular schedule.',
       },
