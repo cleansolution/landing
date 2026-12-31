@@ -66,7 +66,7 @@ export const posts: Post[] = [
     ],
     image: 'person-taking-care.jpg',
     imageAlt: 'Cleaner with yellow gloves wiping a window next to a desk',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'The six things that move an office cleaning quote',
@@ -153,7 +153,7 @@ export const posts: Post[] = [
     ],
     image: 'slider-img3.jpg',
     imageAlt: 'Kitchen with new cabinets and a ladder at the end of a renovation',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'What is included in each phase',
@@ -240,7 +240,7 @@ export const posts: Post[] = [
     ],
     image: 'frame-kitchen.jpg',
     imageAlt: 'Kitchen with clean white counters, a sink and a microwave',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'Kitchen deep cleaning checklist',
@@ -329,7 +329,7 @@ export const posts: Post[] = [
     ],
     image: 'frame-glass.jpg',
     imageAlt: 'Hand in a yellow glove wiping a glass door with a blue cloth',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'The checklist at a glance',
@@ -416,7 +416,7 @@ export const posts: Post[] = [
     ],
     image: 'frame-oven.jpg',
     imageAlt: 'Cleaner with gloves wiping the inside of an oven door',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'What each one includes',
@@ -494,7 +494,7 @@ export const posts: Post[] = [
     ],
     image: 'frame-floor.jpg',
     imageAlt: 'Cleaner mopping the wood floor of an empty room',
-    published: '2026-12-30',
+    published: '2026-12-31',
     sections: [
       {
         h2: 'Your timeline, from keys to movers',
@@ -571,7 +571,7 @@ export const posts: Post[] = [
     image: 'frame-aerial.jpg',
     imageAlt: 'Aerial view of a waterway, beachfront buildings and a US flag',
     published: '2026-12-29',
-    updated: '2026-12-30',
+    updated: '2026-12-31',
     sections: [
       {
         h2: 'Start with the clock: check-out, laundry, check-in',
@@ -661,7 +661,7 @@ export const posts: Post[] = [
     image: 'cms-slider-img1-20260220230141.jpg',
     imageAlt: 'Moving boxes in an empty living room',
     published: '2026-12-29',
-    updated: '2026-12-30',
+    updated: '2026-12-31',
     sections: [
       {
         h2: 'Your timeline before you return the keys',
@@ -741,7 +741,7 @@ export const posts: Post[] = [
     image: 'frame-sofa.jpg',
     imageAlt: 'Bright living room with a white sofa and cushions',
     published: '2026-12-29',
-    updated: '2026-12-30',
+    updated: '2026-12-31',
     sections: [
       {
         h2: 'What makes the price go up or down',
